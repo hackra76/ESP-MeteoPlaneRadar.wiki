@@ -64,3 +64,20 @@ Each aircraft vector displays directional status:
 To display rich contextual flight information without requiring heavy external lookups:
 - **ICAO Type Decoder**: An embedded lookup table converts codes like `A321`, `B789`, `AT76`, or `C172` into clear descriptions (e.g., *Airbus A321-271NX*, *Boeing 787-9 Dreamliner*, *ATR 72-600*, *Cessna 172 Skyhawk*).
 - **Airport & Route Matching**: Embedded IATA/ICAO airport database resolves origin and destination airports for popular European flights based on callsign prefixes.
+
+---
+
+## 🚨 Emergency Squawk Detection & Tactical Auto-Switch
+
+The aircraft tracking engine actively monitors secondary surveillance radar transponder squawk codes:
+
+* **Monitored Emergency Codes**:
+  - **`7700`**: General Emergency (Mayday / in-flight technical distress)
+  - **`7600`**: Radio Communication Failure (NORDO)
+  - **`7500`**: Unlawful Interference (Hijacking)
+
+* **Automatic Action**:
+  - **Screen Auto-Switch**: If an emergency flight is detected while viewing other screens (Clock, Forecast, or Weather), the device immediately auto-switches to the **Tactical Airspace Map**.
+  - **Auto-Centering & Warning Halos**: The tactical map centers directly on the coordinates of the emergency flight and draws high-contrast concentric **red and white warning halos** around the aircraft marker.
+  - **Rotation Pause**: Auto-cycling between screens is paused for 60 seconds to allow the user to track the aircraft without interruption.
+  - **Background Scanning**: A dedicated background polling routine scans for emergency squawks across a 250 km radius every 25 seconds even when the device is displaying the Clock or Forecast.

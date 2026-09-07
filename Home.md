@@ -16,7 +16,8 @@ The device tracks real-time aircraft overhead via ADS-B networks and renders pre
 | **Smart Modal Auto-Close** | Aircraft info and photo cards automatically dismiss after an idle period (default: 10 seconds post-load) so your radar overview is never blocked indefinitely. |
 | **Responsive Web Dashboard** | Modern web interface for live map visualization, coordinate configuration, provider selection, metric/imperial unit toggling, and firmware updates. |
 | **High Performance Graphics** | Direct Octal PSRAM framebuffer management, QSPI display DMA streaming at high refresh rates, and low SRAM footprint. |
-| **Wi-Fi Captive Portal** | Seamless first-time Wi-Fi setup via built-in SoftAP with auto-redirecting captive portal. |
+| **Emergency Squawk Alert** | Automatic auto-switching to Tactical screen when transponder codes `7500` (hijack), `7600` (radio loss), or `7700` (emergency) are detected, featuring auto-centering and red/white warning halos. |
+| **Wi-Fi Captive Portal** | Seamless first-time Wi-Fi setup via built-in SoftAP with auto-redirecting captive portal (defaults to English on initial boot). |
 | **Over-The-Air (OTA) Updates** | Simple one-click binary flashing directly over Wi-Fi without needing a USB cable. |
 
 ---

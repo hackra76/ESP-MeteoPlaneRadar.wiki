@@ -44,6 +44,7 @@ Full tactical airspace situational display:
 - **Country-Wide & Regional Zoom**: Range options from local (10–50 km) up to maximum zoom (covering the entire territory of Slovakia, Czechia, and neighboring borders).
 - **250 Aircraft Tracking**: Capable of tracking up to 250 simultaneous aircraft across the entire sky without eastern blindspots.
 - **Flight Vectors & Altitude Tags**: Displays callsign/flight number, altitude in thousands of feet, ground speed, and climb/descent rate.
+- **Emergency Auto-Focus & Halos**: Automatically switches to Tactical view when an emergency squawk (`7500`/`7600`/`7700`) is detected, centers the view on the plane, and highlights it with pulsating red/white halos while pausing screen auto-rotation for 60 seconds.
 - **Geographic Boundaries**: Vector border overlays showing national borders and major geographic landmarks.
 
 ### 5. 📅 Weather Forecast Screen (`SCREEN_FORECAST_I`)

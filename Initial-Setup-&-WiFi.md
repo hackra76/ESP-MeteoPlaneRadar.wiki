@@ -14,6 +14,9 @@ When **ESP-MeteoPlaneRadar** boots up for the very first time (or whenever it ca
 4. **Captive Portal**: Most mobile operating systems (iOS and Android) will automatically open the configuration portal. If it does not open automatically, open your browser and navigate to:
    - `http://192.168.4.1`
 
+> [!NOTE]
+> **Language on First Boot**: The initial setup screen and Captive Portal default to **English** (`Scan with your phone:`, `Waiting for your network...`). Once you save your settings and select your preferred language (Slovak, English, or Czech), any subsequent setup screens will automatically display in your chosen language.
+
 ---
 
 ## 💻 Manual Setup via Browser
