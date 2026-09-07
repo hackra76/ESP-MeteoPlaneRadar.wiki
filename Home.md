@@ -1,1 +1,52 @@
-Welcome to the ESP-MeteoPlaneRadar wiki!
+# Welcome to the ESP-MeteoPlaneRadar Wiki
+
+**ESP-MeteoPlaneRadar** is an open-source, touch-operated tactical flight tracking and meteorological radar station designed specifically for the **ESP32-S3** paired with a **round 2.1-inch 480x480 IPS capacitive touch display** (Waveshare ESP32-S3-Touch-LCD-2.1 / ST7701 / CST820).
+
+The device tracks real-time aircraft overhead via ADS-B networks and renders precipitation radar composites from **SHMÚ**, **RainViewer**, and **ČHMÚ**, complete with real-time aircraft photo fetching from Planespotters.net, captive portal Wi-Fi provisioning, and a fully featured responsive Web Dashboard.
+
+---
+
+## 🚀 Key Highlights
+
+| Feature | Description |
+| :--- | :--- |
+| **ADS-B Tactical Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with proximity prioritization, heading vectors, altitude color coding, and climb/descent indicators. |
+| **Triple Weather Providers** | Seamless precipitation radar integration featuring **SHMÚ** (Slovakia high-res composite), **RainViewer** (Global radar/satellite tiles), and **ČHMÚ** (Czech Republic radar). |
+| **Planespotters.net Photo Fetch** | Tap any aircraft on screen to retrieve registration details, aircraft type, operator, and high-resolution spotter photo directly from the Planespotters API. |
+| **Smart Modal Auto-Close** | Aircraft info and photo cards automatically dismiss after an idle period (default: 10 seconds post-load) so your radar overview is never blocked indefinitely. |
+| **Responsive Web Dashboard** | Modern web interface for live map visualization, coordinate configuration, provider selection, metric/imperial unit toggling, and firmware updates. |
+| **High Performance Graphics** | Direct Octal PSRAM framebuffer management, QSPI display DMA streaming at high refresh rates, and low SRAM footprint. |
+| **Wi-Fi Captive Portal** | Seamless first-time Wi-Fi setup via built-in SoftAP with auto-redirecting captive portal. |
+| **Over-The-Air (OTA) Updates** | Simple one-click binary flashing directly over Wi-Fi without needing a USB cable. |
+
+---
+
+## 📖 Wiki Navigation
+
+Use the sidebar navigation or explore the following sections:
+
+### 🛠️ Hardware & Setup
+* **[Hardware & Pinout](Hardware-&-Pinout)** – Technical specifications of the JC4827W543 board, NV3041A LCD, GT911 touch, and wiring diagram.
+* **[Installation & Flashing](Installation-&-Flashing)** – Flashing via Web Flasher, PlatformIO CLI, partition layouts, and factory vs OTA images.
+* **[Initial Setup & Wi-Fi](Initial-Setup-&-WiFi)** – Captive portal Wi-Fi configuration, mDNS network discovery, and connection verification.
+
+### 📱 Features & Operation
+* **[Screens & Navigation](Screens-&-Navigation)** – Detailed breakdown of the Tactical, Compass, Weather, Aircraft Detail, and Diagnostics views.
+* **[Aircraft Radar (ADS-B)](Aircraft-Radar-\(ADS-B\))** – In-depth explanation of ADS-B data parsing, capacity management, proximity retention, and altitude scales.
+* **[Weather Radar Providers](Weather-Radar-Providers)** – Technical details on SHMÚ, RainViewer, and ČHMÚ radar layers, color dBZ scales, and automatic fallback.
+* **[Web Interface & Settings](Web-Interface-&-Settings)** – Complete guide to the integrated Web GUI, parameters, and REST API endpoints.
+
+### ❓ Troubleshooting & Reference
+* **[Troubleshooting & FAQ](Troubleshooting-&-FAQ)** – Common pitfalls, Wi-Fi reconnection, display issues, serial log analysis, and frequently asked questions.
+
+---
+
+## ⚡ Quick Specs
+
+- **Microcontroller**: Espressif ESP32-S3-WROOM-1 (Dual-core Xtensa LX7 @ 240 MHz)
+- **Flash & Memory**: 16 MB Quad-SPI Flash, 8 MB Octal-SPI PSRAM
+- **Display**: Round 2.1" 480x480 IPS RGB LCD (ST7701 controller, 16-bit parallel RGB interface)
+- **Touch**: Capacitive touch controller (CST820, I2C interface)
+- **Peripherals**: TCA9554 GPIO expander, QMI8658 6-axis IMU, PCF85063 RTC
+- **Power**: 5V DC via USB Type-C (~250–380 mA typical)
+- **Framework**: Arduino-ESP32 / PlatformIO
