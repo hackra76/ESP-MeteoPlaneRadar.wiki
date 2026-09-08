@@ -59,3 +59,33 @@ The bottom of the screen features an interactive color bar representing radar re
 2. **PNG / RGB Decoding**: PNG tiles are decompressed on the fly using the hardware-accelerated `PNGdec` library directly into a PSRAM canvas.
 3. **Coordinate Projection**: Mercator or national azimuthal coordinate projections are mapped onto the 480x480 circular display buffer with geographic cropping centered on your home coordinates.
 4. **Vector Overlay**: National borders and city labels (`SkCitiesData.h` / `CzCitiesData.h`) are rendered on top of the weather layer for instant geographic orientation.
+
+---
+
+## 🌧️ Approaching Precipitation Detection & Nowcasting (TREC)
+
+Starting in firmware **v1.6.0**, the weather engine includes an autonomous **Tracking Radar Echoes by Correlation (TREC)** algorithm:
+
+### 1. Vector Motion Analysis
+- Downsamples sequential radar frames to a $32 \times 32$ reflectivity grid.
+- Computes 2D spatial cross-correlation across a $\pm 5$ cell search displacement window ($<2\text{ ms}$ processing time on ESP32-S3).
+- Calculates the front velocity vector $(v_x, v_y)$, speed in km/h, and true compass bearing.
+
+### 2. Strict Impact Geometry (Zero False Alarms)
+To eliminate nuisance alerts from storms passing harmlessly in the distance:
+- **Radial Approach Velocity**: Must be strictly positive ($v_{radial} > 0$). Storms moving away or drifting parallel are immediately ignored.
+- **Cross-Track Miss Distance**: The projected path must pass within $d_\perp \le 15\text{ km}$ of your home coordinates.
+- **Time to Arrival (ETA)**: Must be within 60 minutes.
+
+### 3. Precipitation Classification
+Using local outdoor temperature from the Open-Meteo API and radar reflectivity:
+- **Hail**: Peak reflectivity exceeds $50\text{ dBZ}$.
+- **Snow**: Precipitation detected at temperature $T \le 1.0^\circ\text{C}$.
+- **Sleet / Freezing Rain**: Temperature between $1.0^\circ\text{C}$ and $3.0^\circ\text{C}$.
+- **Rain**: Standard liquid precipitation.
+
+### 4. Alert Displays
+- **Clock Face**: Warning widget showing the precipitation icon, type, distance, and live ETA countdown.
+- **Meteoradar Screen**: Top warning banner and a directional motion arrow showing front speed and heading.
+- **Buzzer**: Distinctive acoustic chime (`BEEP_PRECIP`).
+

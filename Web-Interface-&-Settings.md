@@ -37,18 +37,31 @@ http://meteoplaneradar.local
 - **RainViewer Layer Type**: Choose between Radar precipitation or Infrared Satellite cloud imagery.
 
 ### 4. 🖥️ Screen Manager & Display
-- **Enabled Screen Toggles**: You can enable or disable any of the 5 screens:
+- **Enabled Screen Toggles**: You can enable or disable any of the 6 screens in the auto-rotation sequence:
   - `Clock & Astro`
   - `Planes Compass`
   - `Meteoradar`
   - `Tactical Map`
   - `Weather Forecast`
+  - `Info & Daily Statistics`
 - **Backlight Brightness**: Set daytime display brightness (10% to 100%).
-- **Night Mode**: Automatically dim the screen between specified hours (e.g., 23:00 to 06:00) to a gentle low-light level.
+- **Night Mode & Ultra Night**:
+  - **Night Dimming**: Automatically dim the screen between specified hours (e.g., 23:00 to 06:00).
+  - **Ultra Night Mode**: Deep-red sleep monochrome rendering at 0.5% brightness.
 
-### 5. 🔄 System, Wi-Fi & OTA Firmware Update
+### 5. 🔊 Acoustic Alerts & Buzzer
+- **Master Switch**: Enable or disable onboard active buzzer globally.
+- **Alert Types**: Individual switches for Emergency squawks (`7500`/`7600`/`7700`), Watchlist flight entry, Overhead aircraft, Approaching precipitation alerts, Hourly chime, and Touch clicks.
+- **Night Mute**: Automatically silences all buzzer sounds during configured night hours.
+- **Test Button**: Audition the buzzer directly from the web interface.
+
+### 6. 📸 Screen Capture (Screenshot Tool)
+- **Instant Live Snapshot**: Read the active physical framebuffer directly from the ST7701 display controller.
+- **One-Click Download**: Converts RGB565 memory into a standardized, uncompressed 24-bit BMP image (`screenshot.bmp`) without requiring any software restart or USB connection.
+
+### 7. 🔄 System, Wi-Fi & OTA Firmware Update
 - **Wi-Fi Manager**: Scan for nearby Wi-Fi networks and change credentials without opening SoftAP mode.
-- **Firmware Update (OTA)**: Upload pre-compiled `MeteoPlaneRadar-vX.Y.Z-ota.bin` directly through the web browser.
+- **Firmware Update (GitHub OTA)**: Check for new GitHub releases and flash automatically over Wi-Fi, or upload custom binaries manually.
 - **Reboot & Factory Reset**: Safely restart the ESP32-S3 or wipe settings back to factory defaults.
 
 ---
@@ -58,37 +71,44 @@ http://meteoplaneradar.local
 The device exposes an open JSON REST API for home automation integration (e.g., Home Assistant, Node-RED, or custom scripts):
 
 ### 1. `GET /api/status`
-Returns real-time operational diagnostics and telemetry.
+Returns real-time operational diagnostics, radar state, and nowcasting telemetry.
 
 **Sample Response**:
 ```json
 {
-  "version": "1.5.8",
-  "uptime_sec": 3840,
-  "wifi": {
-    "connected": true,
-    "ssid": "MyHomeNetwork",
-    "ip": "192.168.1.145",
-    "rssi": -58
-  },
-  "memory": {
-    "free_heap": 218430,
-    "free_psram": 6841200
-  },
-  "radar": {
-    "tracked_aircraft": 142,
-    "provider": "SHMU",
-    "active_screen": "tactical",
-    "range_km": 250
-  }
+  "version": "1.6.0",
+  "ip": "192.168.1.145",
+  "ssid": "MyHomeNetwork",
+  "rssi": -58,
+  "uptime": "2d 04:12:30",
+  "heap": 218430,
+  "psram": 6841200,
+  "screen": 0,
+  "range": "50 km",
+  "precip": "Rain in ~24m (18 km @ 45 km/h)",
+  "precipStatus": 2,
+  "precipType": 0,
+  "precipEta": 24,
+  "precipDist": 18,
+  "precipSpeed": 45,
+  "precipBearing": "SW"
 }
 ```
 
-### 2. `GET /api/config`
+### 2. `GET /api/screenshot.bmp`
+Captures and streams the current physical display content as an uncompressed 24-bit Windows BMP image.
+
+### 3. `POST /api/stats/reset`
+Resets the daily flight traffic counters and records in PSRAM.
+
+### 4. `POST /api/buzzer/test`
+Triggers an immediate test beep on the active buzzer.
+
+### 5. `GET /api/config`
 Retrieves current device configuration in JSON format.
 
-### 3. `POST /api/config`
+### 6. `POST /api/config`
 Updates configuration parameters. Body format: `application/json`.
 
-### 4. `POST /api/restart`
+### 7. `POST /api/restart`
 Triggers an immediate software reboot.

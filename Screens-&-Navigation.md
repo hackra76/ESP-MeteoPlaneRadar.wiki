@@ -17,13 +17,15 @@
 
 ---
 
-## 🖥️ The 5 Main Screens
+## 🖥️ The 6 Main Screens
 
 ### 1. 🕒 Clock & Astro Screen (`SCREEN_CLOCK_I`)
 Designed for bedside or desktop ambient display when radar activity is quiet:
 - **Time & Date**: Synchronized via NTP with automatic Daylight Saving Time (DST).
 - **Outdoor Temperature & Weather**: Current local weather conditions and outdoor sensor data.
 - **Sun & Moon Cycles**: Dynamic sunrise, sunset, dusk, dawn calculations, and current lunar phase.
+- **Approaching Precipitation Widget**: When precipitation is moving towards your location, displays a warning badge with precipitation type (Rain, Sleet, Snow, Hail), distance, bearing, and live ETA countdown in minutes. Tapping the widget navigates directly to the Weather Radar.
+- **Overhead Aircraft Widget**: Displays callsign, altitude, and distance badge when an aircraft enters the configurable overhead radius (1–50 km).
 
 ### 2. 🧭 Compass / Circular Aircraft Radar (`SCREEN_PLANES_I`)
 A polar 360° radar view centered on your exact geographic location:
@@ -35,6 +37,8 @@ A polar 360° radar view centered on your exact geographic location:
 ### 3. 🌧️ Meteoradar / Weather Screen (`SCREEN_METEO_I`)
 Real-time high-resolution precipitation radar map:
 - **Dynamic Provider Badges**: The center loading badge indicates exactly which provider is active (`SHMÚ`, `RainViewer`, or `ČHMÚ`).
+- **Nowcasting Motion Vector Arrow**: When storm cells are detected, a vector arrow on the radar shows storm motion speed and direction.
+- **Approaching Storm Banner**: A prominent warning banner appears at the top if precipitation is on an impact path towards your station, showing speed, bearing, and estimated time of arrival (ETA).
 - **Reflectivity Legend**: Bottom-screen scale showing precipitation intensity in **dBZ** (from light drizzle in blue to severe storm/hail in pink/white).
 - **Radar Animation Loop**: Cycles through the latest radar frames to show storm velocity and track.
 - **Automatic Fallback**: If SHMÚ or ČHMÚ experiences API maintenance, the radar seamlessly switches to RainViewer global composite.
@@ -51,6 +55,23 @@ Full tactical airspace situational display:
 Detailed multi-day meteorological forecast:
 - **Daily Trend**: Daily minimum and maximum temperatures, rain probability percentages, wind speed, and weather condition icons.
 - **Hourly Breakdown**: Graphical temperature curve and precipitation bar charts for the next 24 to 48 hours.
+
+### 6. ℹ️ Info & Daily Flight Statistics Screen (`SCREEN_INFO_I`)
+Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM:
+- **Unique Aircraft Today**: Total count of distinct airframes tracked within reception range since midnight.
+- **Top Speed Record**: Peak ground speed recorded today (in km/h or knots) with the responsible aircraft callsign.
+- **Maximum Distance**: Farthest aircraft contact recorded today (in km or NM) with callsign.
+- **Altitude Envelope**: Lowest and highest flight levels (FL min / max) recorded during the day.
+- **ADS-B Messages**: Total volume of valid transponder position and status packets processed.
+- **Automatic Reset**: All daily statistics automatically reset at 00:00 midnight or via the web interface button.
+
+---
+
+## 🌙 Ultra Night Mode
+A dedicated sleep-safe display mode designed for bedroom placement:
+- Renders all screen content in **deep monochrome red** against a pure black background.
+- Hardware backlight dims to an ultra-low **0.5% duty cycle** via hardware PWM.
+- Completely eliminates blue-wavelength emissions, preserving rhodopsin (dark-adapted night vision) and preventing sleep disturbance.
 
 ---
 

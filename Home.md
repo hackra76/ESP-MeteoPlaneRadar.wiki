@@ -11,11 +11,17 @@ The device tracks real-time aircraft overhead via ADS-B networks and renders pre
 | Feature | Description |
 | :--- | :--- |
 | **ADS-B Tactical Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with proximity prioritization, heading vectors, altitude color coding, and climb/descent indicators. |
+| **Precipitation Nowcasting (TREC)** | 2D spatial cross-correlation vector analysis tracks precipitation cells between radar frames, alerting **strictly when precipitation is moving towards your location** ($v_{radial} > 0$, miss distance $\le 15\text{ km}$, $\text{ETA} \le 60\text{ min}$). |
+| **Precipitation Classification** | Automatically classifies approaching fronts into **Rain**, **Sleet**, **Snow**, or severe **Hail** ($>50\text{ dBZ}$) using radar reflectivity and local temperature telemetry. |
+| **Daily Flight Traffic Statistics** | Dedicated 6th display screen tracking 24-hour airspace records in PSRAM: unique aircraft count, peak speed, maximum distance, altitude envelope, and total ADS-B messages. |
+| **Overhead Aircraft Alert** | Cylindrical proximity detection for aircraft flying directly overhead (customizable 1–50 km radius) with Clock face badges and acoustic chimes. |
+| **Active Buzzer System** | Onboard acoustic alerts for emergency squawks, watched flights, overhead passes, approaching storms, hourly chimes, and touch feedback with automatic night-time mute. |
+| **Ultra Night Mode** | Deep-red sleep monochrome mode running at ultra-low backlight brightness (0.5%) to preserve dark-adapted vision and eliminate room glow. |
+| **Remote Screen Capture** | One-click uncompressed 24-bit BMP screenshot capture directly from the display framebuffer over the web interface. |
 | **Triple Weather Providers** | Seamless precipitation radar integration featuring **SHMÚ** (Slovakia high-res composite), **RainViewer** (Global radar/satellite tiles), and **ČHMÚ** (Czech Republic radar). |
 | **Planespotters.net Photo Fetch** | Tap any aircraft on screen to retrieve registration details, aircraft type, operator, and high-resolution spotter photo directly from the Planespotters API. |
 | **Smart Modal Auto-Close** | Aircraft info and photo cards automatically dismiss after an idle period (default: 10 seconds post-load) so your radar overview is never blocked indefinitely. |
 | **Responsive Web Dashboard** | Modern web interface for live map visualization, coordinate configuration, provider selection, metric/imperial unit toggling, and firmware updates. |
-| **High Performance Graphics** | Direct Octal PSRAM framebuffer management, QSPI display DMA streaming at high refresh rates, and low SRAM footprint. |
 | **Emergency Squawk Alert** | Automatic auto-switching to Tactical screen when transponder codes `7500` (hijack), `7600` (radio loss), or `7700` (emergency) are detected, featuring auto-centering and red/white warning halos. |
 | **Wi-Fi Captive Portal** | Seamless first-time Wi-Fi setup via built-in SoftAP with auto-redirecting captive portal (defaults to English on initial boot). |
 | **Over-The-Air (OTA) Updates** | Simple one-click binary flashing directly over Wi-Fi without needing a USB cable. |

@@ -81,3 +81,25 @@ The aircraft tracking engine actively monitors secondary surveillance radar tran
   - **Auto-Centering & Warning Halos**: The tactical map centers directly on the coordinates of the emergency flight and draws high-contrast concentric **red and white warning halos** around the aircraft marker.
   - **Rotation Pause**: Auto-cycling between screens is paused for 60 seconds to allow the user to track the aircraft without interruption.
   - **Background Scanning**: A dedicated background polling routine scans for emergency squawks across a 250 km radius every 25 seconds even when the device is displaying the Clock or Forecast.
+
+---
+
+## 📊 Daily Flight Traffic Statistics (`FlightStats`)
+
+Firmware **v1.6.0** introduces a high-performance statistics recorder stored in 8 MB Octal PSRAM:
+
+* **Unique Aircraft Counter**: Utilizes an in-memory hash set of ICAO 24-bit transponder addresses to track the exact count of unique airframes detected each day.
+* **Speed Record**: Logs the highest ground speed recorded throughout the day alongside the callsign of the aircraft (e.g. `1042 km/h · DLH458`).
+* **Distance Record**: Logs the maximum detection distance achieved from your station and the associated callsign (e.g. `248 km · UAE152`).
+* **Flight Level Span**: Tracks the minimum and maximum cruising altitudes (e.g. `FL025 - FL410`).
+* **Total ADS-B Packets**: Accumulates the raw message count received from the data feed.
+* **Lifecycle**: All statistics automatically zero out at 00:00 midnight local time or can be reset on demand via the Web Dashboard.
+
+---
+
+## ✈️ Overhead Aircraft Tracking (Overhead Widget & Chime)
+
+* **Cylindrical Detection Zone**: Monitors an airspace cylinder directly above your coordinates with a customizable radius (1 to 50 km, default 10 km).
+* **Clock Widget**: When an aircraft enters the overhead zone, a flight badge appears on the Clock face displaying callsign, current altitude, and distance.
+* **Acoustic Chime**: Optionally rings an alert tone on the active buzzer when a new aircraft enters overhead airspace.
+
