@@ -37,25 +37,38 @@ http://meteoplaneradar.local
 - **RainViewer Layer Type**: Choose between Radar precipitation or Infrared Satellite cloud imagery.
 
 ### 4. 🖥️ Screen Manager & Display
-- **Enabled Screen Toggles**: You can enable or disable any of the 6 screens in the auto-rotation sequence:
+- **Enabled Screen Toggles**: You can enable or disable any of the 8 main screens in the rotation sequence:
   - `Clock & Astro`
   - `Planes Compass`
   - `Meteoradar`
   - `Tactical Map`
   - `Weather Forecast`
+  - `Financial Markets & Crypto`
+  - `ISS Orbit Tracker`
   - `Info & Daily Statistics`
 - **Backlight Brightness**: Set daytime display brightness (10% to 100%).
 - **Night Mode & Ultra Night**:
   - **Night Dimming**: Automatically dim the screen between specified hours (e.g., 23:00 to 06:00).
   - **Ultra Night Mode**: Deep-red sleep monochrome rendering at 0.5% brightness.
 
-### 5. 🔊 Acoustic Alerts & Buzzer
+### 5. 📈 Markets & Crypto Configuration
+- **4 Custom Asset Slots**: Define up to 4 custom tickers with real-time price parsing from Yahoo Finance.
+- **Preset Buttons**: Quick 1-click presets for European ETFs (Amundi MSCI World `CW8.PA`, Stoxx Europe 600 `EXSA.DE`), Global indices (`^GSPC`, `^IXIC`), Commodities (Gold `GC=F`, Crude Oil `CL=F`), Cryptocurrencies (`BTC-USD`, `ETH-USD`), and Tech Equities.
+- **Live Display Trigger**: Instantly switch the active physical screen to the Markets screen.
+
+### 6. 🛰️ ISS Orbit Tracker Telemetry
+- **Live SSA Telemetry**: Lat/Lon sub-satellite point, altitude, ground speed, distance from station to ground observer, azimuth bearing, and elevation angle.
+- **Pass ETA & Peak Elevation**: Countdown timer to next visible line-of-sight pass and maximum predicted elevation angle.
+- **Overhead Acoustic Alert Switch**: Toggle sonar ping alert when ISS passes into visible range.
+- **Live Display Trigger**: Instantly switch the active physical screen to the ISS screen.
+
+### 7. 🔊 Acoustic Alerts & Buzzer
 - **Master Switch**: Enable or disable onboard active buzzer globally.
-- **Alert Types**: Individual switches for Emergency squawks (`7500`/`7600`/`7700`), Watchlist flight entry, Overhead aircraft, Approaching precipitation alerts, Hourly chime, and Touch clicks.
+- **Alert Types**: Individual switches for Emergency squawks (`7500`/`7600`/`7700`), Watchlist flight entry, Overhead aircraft, ISS pass alert, Approaching precipitation alerts, Hourly chime, and Touch clicks.
 - **Night Mute**: Automatically silences all buzzer sounds during configured night hours.
 - **Test Button**: Audition the buzzer directly from the web interface.
 
-### 6. 📸 Screen Capture (Screenshot Tool)
+### 8. 📸 Screen Capture (Screenshot Tool)
 - **Instant Live Snapshot**: Read the active physical framebuffer directly from the ST7701 display controller.
 - **One-Click Download**: Converts RGB565 memory into a standardized, uncompressed 24-bit BMP image (`screenshot.bmp`) without requiring any software restart or USB connection.
 

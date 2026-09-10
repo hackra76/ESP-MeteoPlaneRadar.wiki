@@ -11,9 +11,11 @@ The device tracks real-time aircraft overhead via ADS-B networks and renders pre
 | Feature | Description |
 | :--- | :--- |
 | **ADS-B Tactical Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with proximity prioritization, heading vectors, altitude color coding, and climb/descent indicators. |
+| **ISS Orbit Tracker** | Space situational awareness tracking the International Space Station on a 320×160 world map with astronomical day/night solar terminator, orbit ground tracks, line-of-sight footprint, next pass countdown, and Control Center alert toggle. |
+| **Financial Markets & Crypto** | Real-time tracking of 4 customizable market tickers (ETFs, Stocks, Commodities, Crypto, Forex) via Yahoo Finance v8 with interactive sparkline price charts. |
 | **Precipitation Nowcasting (TREC)** | 2D spatial cross-correlation vector analysis tracks precipitation cells between radar frames, alerting **strictly when precipitation is moving towards your location** ($v_{radial} > 0$, miss distance $\le 15\text{ km}$, $\text{ETA} \le 60\text{ min}$). |
 | **Precipitation Classification** | Automatically classifies approaching fronts into **Rain**, **Sleet**, **Snow**, or severe **Hail** ($>50\text{ dBZ}$) using radar reflectivity and local temperature telemetry. |
-| **Daily Flight Traffic Statistics** | Dedicated 6th display screen tracking 24-hour airspace records in PSRAM: unique aircraft count, peak speed, maximum distance, altitude envelope, and total ADS-B messages. |
+| **Daily Flight Traffic Statistics** | Dedicated display screen tracking 24-hour airspace records in PSRAM: unique aircraft count, peak speed, maximum distance, altitude envelope, and total ADS-B messages. |
 | **Overhead Aircraft Alert** | Cylindrical proximity detection for aircraft flying directly overhead (customizable 1–50 km radius) with Clock face badges and acoustic chimes. |
 | **Active Buzzer System** | Onboard acoustic alerts for emergency squawks, watched flights, overhead passes, approaching storms, hourly chimes, and touch feedback with automatic night-time mute. |
 | **Ultra Night Mode** | Deep-red sleep monochrome mode running at ultra-low backlight brightness (0.5%) to preserve dark-adapted vision and eliminate room glow. |

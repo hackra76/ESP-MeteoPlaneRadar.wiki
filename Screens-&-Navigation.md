@@ -8,16 +8,16 @@
 
 | Gesture / Zone | Action |
 | :--- | :--- |
-| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Forecast`). |
+| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `Info` ↔ `Settings`). |
+| **Pull Down from Top Edge** | Open the on-screen **Quick Control Center** drawer (brightness, night mode, buzzer, ISS alert, screen toggles). |
 | **Tap Range Selector (Bottom Center)** | Cycle radar zoom / range radii (e.g., 25 km → 50 km → 100 km → 250 km / Country View). |
 | **Tap Radar Provider Badge (Weather Screen)** | Directly switch between active weather radar providers (**SHMÚ** ↔ **RainViewer** ↔ **ČHMÚ**). |
 | **Tap Aircraft Icon** | Open the interactive **Aircraft Detail & Planespotting Photo modal**. |
 | **Tap Modal or Anywhere Outside** | Immediately dismiss photo/detail modal and return to radar view. |
-| **Top Edge Pull / Long Press** | Open the on-screen **Quick Control & Settings** drawer. |
 
 ---
 
-## 🖥️ The 6 Main Screens
+## 🖥️ The Main Screens
 
 ### 1. 🕒 Clock & Astro Screen (`SCREEN_CLOCK_I`)
 Designed for bedside or desktop ambient display when radar activity is quiet:
@@ -56,7 +56,24 @@ Detailed multi-day meteorological forecast:
 - **Daily Trend**: Daily minimum and maximum temperatures, rain probability percentages, wind speed, and weather condition icons.
 - **Hourly Breakdown**: Graphical temperature curve and precipitation bar charts for the next 24 to 48 hours.
 
-### 6. ℹ️ Info & Daily Flight Statistics Screen (`SCREEN_INFO_I`)
+### 6. 📈 Financial Markets & Crypto Screen (`SCREEN_FINANCE_I`)
+Real-time financial market telemetry powered by Yahoo Finance v8:
+- **4 Configurable Tickers**: Supports European ETFs (e.g. Amundi MSCI World, Stoxx 600), US indices, commodities (Gold, Crude Oil), tech equities, crypto, and Forex.
+- **Interactive Sparkline**: Shows recent historical price curve for the active asset slot.
+- **Color-Coded Trends**: Real-time percentage changes with green/red gain/loss indicators and asset category badges.
+- **Touch Interaction**: Tap any ticker row to switch the active sparkline; double-tap screen to trigger immediate live price refresh.
+
+### 7. 🛰️ ISS Orbit Tracker Screen (`SCREEN_ISS_I`)
+Space Situational Awareness (SSA) screen tracking the International Space Station:
+- **Day/Night World Map**: High-contrast 320×160 equirectangular projection centered within the circular display with real-time astronomical solar terminator shading.
+- **Ground Track Propagation**: Past trajectory (45-minute dashed track) and forward predicted ground track (92-minute orbit curve).
+- **Line-of-Sight Footprint**: Radio and visual horizon boundary ring (~2,200 km radius) surrounding the station's sub-satellite point.
+- **Orbital Telemetry HUD**: Live altitude (km), orbital velocity (thousands km/h), slant distance to observer (km), and elevation angle.
+- **Pass Prediction & Status**: `IN RANGE` / `OUT OF RANGE` status, solar illumination state (`Sunlit` / `In Eclipse`), observer azimuth bearing, countdown to next pass, and peak elevation angle.
+- **Acoustic Warning**: Sonar ping alert (`BEEP_SONAR_PING`) when ISS enters visible line-of-sight range.
+- **Control Center Integration**: Direct toggle in pull-down menu for ISS Overhead Alert; double-tap screen to force immediate API sync.
+
+### 8. ℹ️ Info & Daily Flight Statistics Screen (`SCREEN_INFO_I`)
 Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM:
 - **Unique Aircraft Today**: Total count of distinct airframes tracked within reception range since midnight.
 - **Top Speed Record**: Peak ground speed recorded today (in km/h or knots) with the responsible aircraft callsign.
