@@ -1,6 +1,6 @@
 # Screens & Touch Navigation
 
-**ESP-MeteoPlaneRadar** provides a fluid, touch-optimized user interface designed specifically for the round 480x480 screen. The firmware features five main operational screens, plus quick control overlays and interactive aircraft inspection modals.
+**ESP-MeteoPlaneRadar** provides a fluid, touch-optimized user interface designed specifically for the round 480x480 screen. The firmware features nine main operational screens, plus quick control overlays and interactive aircraft inspection modals.
 
 ---
 
@@ -112,13 +112,21 @@ Tapping on any aircraft on the **Planes** or **Tactical** radar brings up the ai
    - After 10 seconds of no interaction, the modal closes automatically so your radar view is never permanently blocked.
    - Touching the screen at any point instantly closes the modal immediately.
 
+### 9. ⚙️ Settings Screen (`SCREEN_SETTINGS_I`)
+Comprehensive on-device settings and telemetry hub:
+- **Interactive Backlight Slider**: Drag-to-adjust display brightness from 10% to 100%.
+- **Network Telemetry**: Real-time Wi-Fi status, connected SSID, signal strength (RSSI), local IP address, and mDNS hostname.
+- **Top Bearing Orientation**: Radar compass orientation adjustment (`TOP: N`, `S`, `E`, `W`, etc.) with real-time compass needle preview.
+- **System Action Buttons**: Metric/Imperial units toggle, radar bilinear smoothing toggle, Language selector (EN / SK / CZ), and Wi-Fi network reset.
+- **Firmware & OTA Status**: Displays current version (`v1.9.1`), check for updates button, and device uptime.
+
 ---
 
-## ⚙️ Quick Control & Settings Screen
+## ⚡ Quick Control Center (Top Drawer)
 
-Accessible via the top drawer or web interface:
-- Display brightness adjustment (10% to 100%).
-- Wi-Fi signal strength (RSSI in dBm) and connected SSID.
-- Current IP address and local hostname.
-- Active weather provider toggle.
-- Firmware version and uptime statistics.
+Swiping or pulling down from the top bezel opens the translucent **Quick Control Center** drawer from any active screen:
+- **Brightness quick slider**: Instant backlight adjustment.
+- **Night Mode toggle**: Fast switch to Ultra Night Mode.
+- **Acoustic Mute / Buzzer toggle**: Enable/disable audio alerts.
+- **ISS Overhead Alert toggle**: Toggle satellite pass chimes.
+- **Direct Screen Shortcuts**: Fast jump directly to any configured screen without cycling.

@@ -35,7 +35,7 @@ The device tracks real-time aircraft overhead via ADS-B networks and renders pre
 Use the sidebar navigation or explore the following sections:
 
 ### 🛠️ Hardware & Setup
-* **[Hardware & Pinout](Hardware-&-Pinout)** – Technical specifications of the JC4827W543 board, NV3041A LCD, GT911 touch, and wiring diagram.
+* **[Hardware & Pinout](Hardware-&-Pinout)** – Technical specifications of the Waveshare ESP32-S3-Touch-LCD-2.1 board, ST7701 RGB LCD, CST820 touch, and wiring pinout.
 * **[Installation & Flashing](Installation-&-Flashing)** – Flashing via Web Flasher, PlatformIO CLI, partition layouts, and factory vs OTA images.
 * **[Initial Setup & Wi-Fi](Initial-Setup-&-WiFi)** – Captive portal Wi-Fi configuration, mDNS network discovery, and connection verification.
 
