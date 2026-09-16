@@ -8,7 +8,7 @@
 
 | Gesture / Zone | Action |
 | :--- | :--- |
-| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `Info` ↔ `Settings`). |
+| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `YouTube` ↔ `Info` ↔ `Settings`). |
 | **Pull Down from Top Edge** | Open the on-screen **Quick Control Center** drawer (brightness, night mode, buzzer, ISS alert, screen toggles). |
 | **Tap Range Selector (Bottom Center)** | Cycle radar zoom / range radii (e.g., 25 km → 50 km → 100 km → 250 km / Country View). |
 | **Tap Radar Provider Badge (Weather Screen)** | Directly switch between active weather radar providers (**SHMÚ** ↔ **RainViewer** ↔ **ČHMÚ**). |
@@ -73,14 +73,30 @@ Space Situational Awareness (SSA) screen tracking the International Space Statio
 - **Acoustic Warning**: Sonar ping alert (`BEEP_SONAR_PING`) when ISS enters visible line-of-sight range.
 - **Control Center Integration**: Direct toggle in pull-down menu for ISS Overhead Alert; double-tap screen to force immediate API sync.
 
-### 8. ℹ️ Info & Daily Flight Statistics Screen (`SCREEN_INFO_I`)
-Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM:
+### 8. ▶️ YouTube Channel Analytics Screen (`SCREEN_YOUTUBE_I`)
+Live social media metrics and channel performance powered by YouTube Data API v3:
+- **Hero Subscriber Counter**: Large, bold typography rendered using custom 32 px vector font (`FONT_HERO`) showing the exact current subscriber count.
+- **Total Views & Video Count**: Left bottom card displays cumulative channel view count in cyan with total uploaded video count badge.
+- **Latest Upload Telemetry**: Right bottom card displays latest published video statistics in gold, featuring a `NEW` badge, view count, and word-wrapped video title.
+- **Interactive On-Demand Refresh**: Tap anywhere on the screen to trigger an immediate live API update accompanied by an acoustic feedback tone (`BEEP_ACTION_SUCCESS`).
+- **Quota-Friendly Background Polling**: Updates every 3 minutes when actively displayed, or every 15 minutes when running in the background.
+
+### 9. ℹ️ Info & Zero-Reset Multi-Scope Flight Statistics Screen (`SCREEN_INFO_I`)
+Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM across **6 independent zoom scopes** (ALL, $\le 10\text{ km}$, $\le 25\text{ km}$, $\le 50\text{ km}$, $\le 100\text{ km}$, $\le 200\text{ km}$):
+- **On-The-Fly Scope Cycling**: Tap the traffic card header to cycle between detection scopes with zero data loss or reset.
 - **Unique Aircraft Today**: Total count of distinct airframes tracked within reception range since midnight.
 - **Top Speed Record**: Peak ground speed recorded today (in km/h or knots) with the responsible aircraft callsign.
 - **Maximum Distance**: Farthest aircraft contact recorded today (in km or NM) with callsign.
 - **Altitude Envelope**: Lowest and highest flight levels (FL min / max) recorded during the day.
 - **ADS-B Messages**: Total volume of valid transponder position and status packets processed.
 - **Automatic Reset**: All daily statistics automatically reset at 00:00 midnight or via the web interface button.
+
+### 10. ⚙️ Settings & System Diagnostics Screen (`SCREEN_SETTINGS_I`)
+Device hardware configuration, system health, and preferences:
+- **System Telemetry**: Firmware version, internal heap and PSRAM free memory, uptime counter, and Wi-Fi signal strength (RSSI).
+- **Network Status**: Active SSID and assigned IP address.
+- **Display Adjustments**: Screen orientation (0°, 90°, 180°, 270°), brightness sliders, and radar bilinear smoothing toggle.
+- **Language Switcher**: Instant switching between English, Slovak, and Czech.
 
 ---
 

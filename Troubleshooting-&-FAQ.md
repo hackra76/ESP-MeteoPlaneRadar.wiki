@@ -48,6 +48,22 @@ This document addresses common questions, troubleshooting steps, and diagnostic 
   - Tap the radar badge to cycle to **RainViewer**, which provides a globally resilient composite.
   - Check your internet connection: open the Web Dashboard and verify that Wi-Fi status is `Connected` with an RSSI better than `-75 dBm`.
 
+### 5. YouTube Screen Shows Error or Does Not Update
+* **Cause 1 - Invalid API Key**: Ensure you copied the full key starting with `AIzaSy...` from Google Cloud Console.
+* **Cause 2 - API Not Enabled**: Verify that **YouTube Data API v3** is enabled in your Google Cloud project.
+* **Cause 3 - Invalid Channel Handle**: If using a handle (e.g. `@CuriousCatFPV`), ensure the `@` prefix is included. If the handle fails to resolve, use the explicit 24-character Channel ID (`UC...`).
+* **Cause 4 - Quota Exceeded**: The free Google tier provides 10,000 quota units/day. The device polls efficiently (1 unit per check), so one device consumes <500 units/day.
+
+### 6. Physical Screen Shift / Image Offset
+* **Cause**: In early firmware versions, NVS flash writes during auto-rotation stalled the PSRAM bus.
+* **Solution**:
+  - Starting with **v1.9.8**, flash writes during screen cycling are eliminated, and factory timing porches (`VBP 8`, `HBP 10`, `HFP 50`) are calibrated.
+  - If a transient shift ever occurs, the driver automatically resynchronizes on the next VSYNC (`CONFIG_LCD_RGB_RESTART_IN_VSYNC`), or you can call `POST /api/display/resync` from the web portal to instantly restore perfect alignment without a reboot.
+
+### 7. SSL / HTTPS Connection Errors (`(-32512) Memory allocation failed`)
+* **Cause**: TLS handshakes in `mbedTLS` require 45–50 KB of contiguous internal SRAM (`MALLOC_CAP_INTERNAL`).
+* **Solution**: Keep DMA bounce buffers balanced at 30 lines ($30 \times 480\text{ px}$) to leave 95+ KB free internal SRAM for network cryptography.
+
 ---
 
 ## 🛠️ Viewing Diagnostics via Serial Monitor

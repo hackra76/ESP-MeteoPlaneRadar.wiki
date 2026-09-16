@@ -37,7 +37,7 @@ http://meteoplaneradar.local
 - **RainViewer Layer Type**: Choose between Radar precipitation or Infrared Satellite cloud imagery.
 
 ### 4. 🖥️ Screen Manager & Display
-- **Enabled Screen Toggles**: You can enable or disable any of the 8 main screens in the rotation sequence:
+- **Enabled Screen Toggles**: You can enable or disable any of the 9 main screens in the rotation sequence:
   - `Clock & Astro`
   - `Planes Compass`
   - `Meteoradar`
@@ -45,6 +45,7 @@ http://meteoplaneradar.local
   - `Weather Forecast`
   - `Financial Markets & Crypto`
   - `ISS Orbit Tracker`
+  - `YouTube Channel Analytics`
   - `Info & Daily Statistics`
 - **Backlight Brightness**: Set daytime display brightness (10% to 100%).
 - **Night Mode & Ultra Night**:
@@ -56,7 +57,12 @@ http://meteoplaneradar.local
 - **Preset Buttons**: Quick 1-click presets for European ETFs (Amundi MSCI World `CW8.PA`, Stoxx Europe 600 `EXSA.DE`), Global indices (`^GSPC`, `^IXIC`), Commodities (Gold `GC=F`, Crude Oil `CL=F`), Cryptocurrencies (`BTC-USD`, `ETH-USD`), and Tech Equities.
 - **Live Display Trigger**: Instantly switch the active physical screen to the Markets screen.
 
-### 6. 🛰️ ISS Orbit Tracker Telemetry
+### 6. ▶️ YouTube Channel Configuration
+- **API Key**: Enter your free Google Cloud YouTube Data API v3 key (e.g. `AIzaSy...`).
+- **Channel Identifier**: Specify either your channel handle (e.g., `@CuriousCatFPV`) or 24-character Channel ID (`UC...`).
+- **Live Display Trigger**: Jump directly to the YouTube screen with one click.
+
+### 7. 🛰️ ISS Orbit Tracker Telemetry
 - **Live SSA Telemetry**: Lat/Lon sub-satellite point, altitude, ground speed, distance from station to ground observer, azimuth bearing, and elevation angle.
 - **Pass ETA & Peak Elevation**: Countdown timer to next visible line-of-sight pass and maximum predicted elevation angle.
 - **Overhead Acoustic Alert Switch**: Toggle sonar ping alert when ISS passes into visible range.
@@ -89,12 +95,12 @@ Returns real-time operational diagnostics, radar state, and nowcasting telemetry
 **Sample Response**:
 ```json
 {
-  "version": "1.6.0",
+  "version": "1.9.8",
   "ip": "192.168.1.145",
   "ssid": "MyHomeNetwork",
   "rssi": -58,
   "uptime": "2d 04:12:30",
-  "heap": 218430,
+  "heap": 97668,
   "psram": 6841200,
   "screen": 0,
   "range": "50 km",
@@ -111,17 +117,23 @@ Returns real-time operational diagnostics, radar state, and nowcasting telemetry
 ### 2. `GET /api/screenshot.bmp`
 Captures and streams the current physical display content as an uncompressed 24-bit Windows BMP image.
 
-### 3. `POST /api/stats/reset`
+### 3. `POST /api/display/resync`
+Forces an immediate hardware ST7701 display resynchronization (SPI Display OFF `0x28` → wait VSYNC → Display ON `0x29`), instantly clearing any raster drift without rebooting.
+
+### 4. `POST /api/stats/reset`
 Resets the daily flight traffic counters and records in PSRAM.
 
-### 4. `POST /api/buzzer/test`
+### 5. `POST /api/buzzer/test`
 Triggers an immediate test beep on the active buzzer.
 
-### 5. `GET /api/config`
+### 6. `GET /api/config`
 Retrieves current device configuration in JSON format.
 
-### 6. `POST /api/config`
+### 7. `POST /api/config`
 Updates configuration parameters. Body format: `application/json`.
 
-### 7. `POST /api/restart`
-Triggers an immediate software reboot.
+### 8. `POST /api/screen`
+Directly jumps to or steps the displayed screen: `{"index": 7}` or `{"step": 1}`. Disabled screens are safely rejected with HTTP 409 Conflict.
+
+### 9. `POST /api/reboot`
+Triggers a safe software reboot with clean display shutdown.

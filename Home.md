@@ -11,6 +11,7 @@ The device tracks real-time aircraft overhead via ADS-B networks and renders pre
 | Feature | Description |
 | :--- | :--- |
 | **ADS-B Tactical Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with proximity prioritization, heading vectors, altitude color coding, and climb/descent indicators. |
+| **YouTube Channel Analytics** | Live channel telemetry powered by YouTube Data API v3: subscriber count in bold 32px `FONT_HERO` typography, total views with video count chip, and latest uploaded video stats with NEW badge. |
 | **ISS Orbit Tracker** | Space situational awareness tracking the International Space Station on a 320×160 world map with astronomical day/night solar terminator, orbit ground tracks, line-of-sight footprint, next pass countdown, and Control Center alert toggle. |
 | **Financial Markets & Crypto** | Real-time tracking of 4 customizable market tickers (ETFs, Stocks, Commodities, Crypto, Forex) via Yahoo Finance v8 with interactive sparkline price charts. |
 | **Precipitation Nowcasting (TREC)** | 2D spatial cross-correlation vector analysis tracks precipitation cells between radar frames, alerting **strictly when precipitation is moving towards your location** ($v_{radial} > 0$, miss distance $\le 15\text{ km}$, $\text{ETA} \le 60\text{ min}$). |
