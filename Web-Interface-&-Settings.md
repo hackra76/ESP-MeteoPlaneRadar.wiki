@@ -78,7 +78,17 @@ http://meteoplaneradar.local
 - **Instant Live Snapshot**: Read the active physical framebuffer directly from the ST7701 display controller.
 - **One-Click Download**: Converts RGB565 memory into a standardized, uncompressed 24-bit BMP image (`screenshot.bmp`) without requiring any software restart or USB connection.
 
-### 7. 🔄 System, Wi-Fi & OTA Firmware Update
+### 9. 🐾 Pet Companion & Gemini Live Configuration
+- **Character Selection**: Choose between 4 distinct companions:
+  - `0`: 🤖 Cyber Eyes (Robotické oči)
+  - `1`: 🐱 Aero Cat (Letecká mačka)
+  - `2`: 🐶 Radar Shiba (Radarový psík)
+  - `3`: 🐱 DigiCat (Virtuálna mačka - based on [aquascape123/digicat](https://github.com/aquascape123/digicat) under MIT License)
+- **Google Gemini API Key**: Enter your free Google AI Studio Gemini API key to enable dynamic, context-aware AI thoughts reacting to live airspace and weather.
+- **Dynamic Flash Discovery**: Automatic model discovery and fallback across Google Gemini Flash API endpoints (`gemini-2.5-flash`, `gemini-3-flash-preview`).
+- **Remote Display Trigger**: Pull up or dismiss the Pet Drawer on the physical screen remotely.
+
+### 10. 🔄 System, Wi-Fi & OTA Firmware Update
 - **Wi-Fi Manager**: Scan for nearby Wi-Fi networks and change credentials without opening SoftAP mode.
 - **Firmware Update (GitHub OTA)**: Check for new GitHub releases and flash automatically over Wi-Fi, or upload custom binaries manually.
 - **Reboot & Factory Reset**: Safely restart the ESP32-S3 or wipe settings back to factory defaults.
@@ -95,7 +105,7 @@ Returns real-time operational diagnostics, radar state, and nowcasting telemetry
 **Sample Response**:
 ```json
 {
-  "version": "1.9.8",
+  "version": "1.9.9",
   "ip": "192.168.1.145",
   "ssid": "MyHomeNetwork",
   "rssi": -58,

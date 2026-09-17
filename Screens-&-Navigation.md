@@ -10,6 +10,8 @@
 | :--- | :--- |
 | **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `YouTube` ↔ `Info` ↔ `Settings`). |
 | **Pull Down from Top Edge** | Open the on-screen **Quick Control Center** drawer (brightness, night mode, buzzer, ISS alert, screen toggles). |
+| **Swipe Up from Bottom Edge** | Open the full-screen **Interactive Pet Companion Drawer** (DigiCat, Aero Cat, Radar Shiba, Cyber Eyes). |
+| **Within Pet Drawer** | **Tap Pet:** Pet / show affection (instant purr/bark dialogue, blush, bounce).<br>**Double-Tap:** Feed treat snack (golden fish cracker, restores hunger & happiness).<br>**Swipe Down / Tap Header:** Closes the drawer. |
 | **Tap Range Selector (Bottom Center)** | Cycle radar zoom / range radii (e.g., 25 km → 50 km → 100 km → 250 km / Country View). |
 | **Tap Radar Provider Badge (Weather Screen)** | Directly switch between active weather radar providers (**SHMÚ** ↔ **RainViewer** ↔ **ČHMÚ**). |
 | **Tap Aircraft Icon** | Open the interactive **Aircraft Detail & Planespotting Photo modal**. |
@@ -146,3 +148,28 @@ Swiping or pulling down from the top bezel opens the translucent **Quick Control
 - **Acoustic Mute / Buzzer toggle**: Enable/disable audio alerts.
 - **ISS Overhead Alert toggle**: Toggle satellite pass chimes.
 - **Direct Screen Shortcuts**: Fast jump directly to any configured screen without cycling.
+
+---
+
+## 🐾 Interactive Pet Companion Drawer & DigiCat
+
+Swiping up from the bottom edge of the display (or tapping the paw icon in the Quick Control Center) opens the full-screen **Interactive Pet Companion Drawer** from any screen.
+
+### Selectable Characters
+You can switch characters anytime by tapping the top character pill or via the Web Configuration panel:
+1. 🤖 **Cyber Eyes**: Futuristic radar AI with neon heart pupils on affection, scanning HUD, and dual-core telemetry.
+2. 🐱 **Aero Cat**: Classic aviator tabby cat wearing leather pilot goggles, animated swaying tail, and forehead tabby "M".
+3. 🐶 **Radar Shiba**: Loyal canine radar assistant with floppy ears and rotating antenna cap.
+4. 🐱 **DigiCat**: Authentic recreation of the beloved open-source virtual cat from [aquascape123/digicat](https://github.com/aquascape123/digicat) (MIT License):
+   - Vibrant orange tabby coat (`0xFD20`) with dark warm stripes (`0x9260`).
+   - Classic forehead "M" marking, cheek stripes, white bib, and soft pink nose (`0xFBEF`).
+   - Expressive emerald green eyes (`0x07E0`) with vertical pupils tracking aircraft bearing in real-time.
+   - Paws with pink paw pads and animated swaying tail.
+   - Curled-up sleeping ball pose with floating *"Z z z"* letters in night mode.
+
+### Virtual Pet Mechanics & Interaction
+- **HUD Stat Badges**: Live tracking of **Happiness (0–100%)**, **Hunger (0–100%)**, and **XP (flights tracked)**.
+- **Affection & Petting**: Tap the pet to trigger instant zero-latency affection dialogue, happy bounce animation, blushing cheeks, and audio chirp.
+- **Treat Feeding**: Double-tap the pet (or tap the snack feeder) to toss golden fish crackers (`0xFDC0`), restoring hunger and boosting happiness.
+- **Aviation Rank Progression**: Spotting overhead aircraft grants XP, leveling up your pet's aviation rank (*Kitten Cadet / Flight Cadet* → *Radar Navigator* → *Airspace Ace*).
+- **Gemini Live AI Thoughts**: When a Google Gemini Flash API key is provided, the pet generates real-time contextual thoughts reacting to passing flights, current weather, and petting. Dynamic model discovery automatically handles fallback across Gemini Flash endpoints (`gemini-2.5-flash`, `gemini-3-flash-preview`).
