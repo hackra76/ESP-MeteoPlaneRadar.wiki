@@ -147,3 +147,6 @@ Directly jumps to or steps the displayed screen: `{"index": 7}` or `{"step": 1}`
 
 ### 9. `POST /api/reboot`
 Triggers a safe software reboot with clean display shutdown.
+
+### 10. `POST /api/pet/toggle`
+Toggles (shows or hides) the full-screen DigiCat Pet Companion drawer on the physical display remotely.
