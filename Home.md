@@ -11,7 +11,7 @@ The device tracks real-time aircraft overhead via ADS-B networks and renders pre
 | Feature | Description |
 | :--- | :--- |
 | **ADS-B Tactical Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with proximity prioritization, heading vectors, altitude color coding, and climb/descent indicators. |
-| **Interactive Pet Drawer & DigiCat** | Full-screen interactive companion drawer (Swipe Up) featuring 4 characters including an authentic replica of **DigiCat** (under MIT License from `aquascape123/digicat`), live virtual pet stats (Happiness, Hunger, XP), aviation rank progression, treat feeding, and Gemini Live AI thoughts. |
+| **DigiCat Pixel Art Companion** | Full-screen interactive companion drawer (Swipe Up) featuring full-body handcrafted 32-frame pixel art DigiCat, autonomous AI cat brain with free will, jumping, face washing, stretching, airfield exploration, return-on-call, treat feeding, and Gemini Live AI thoughts.
 | **YouTube Channel Analytics** | Live channel telemetry powered by YouTube Data API v3: subscriber count in bold 32px `FONT_HERO` typography, total views with video count chip, and latest uploaded video stats with NEW badge. |
 | **ISS Orbit Tracker** | Space situational awareness tracking the International Space Station on a 320×160 world map with astronomical day/night solar terminator, orbit ground tracks, line-of-sight footprint, next pass countdown, and Control Center alert toggle. |
 | **Financial Markets & Crypto** | Real-time tracking of 4 customizable market tickers (ETFs, Stocks, Commodities, Crypto, Forex) via Yahoo Finance v8 with interactive sparkline price charts. |

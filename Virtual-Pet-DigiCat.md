@@ -1,0 +1,77 @@
+# Virtual Pet Companion: DigiCat 🐱
+
+**DigiCat** is a full-body animated pixel art virtual companion and tactical airfield co-pilot built directly into the **ESP-MeteoPlaneRadar**. Designed as an homage to classic retro virtual pets and inspired by [aquascape123/digicat](https://github.com/aquascape123/digicat) (MIT License), DigiCat lives right on your 2.1" round touchscreen display.
+
+---
+
+## 📸 Animated Sprite Showcase
+
+<p align="center">
+  <img src="media/digicat_walk.gif" width="13%" alt="DigiCat Walk" />
+  <img src="media/digicat_jump.gif" width="13%" alt="DigiCat Jump" />
+  <img src="media/digicat_groom.gif" width="13%" alt="DigiCat Groom" />
+  <img src="media/digicat_stretch.gif" width="13%" alt="DigiCat Stretch" />
+  <img src="media/digicat_happy.gif" width="13%" alt="DigiCat Purr" />
+  <img src="media/digicat_eat.gif" width="13%" alt="DigiCat Eat Snack" />
+  <img src="media/digicat_sleep.gif" width="13%" alt="DigiCat Sleeping Loaf" />
+</p>
+
+---
+
+## 🌟 Key Features
+
+### 1. Handcrafted 32-Frame Pixel Art Engine
+* **Retro 16-Color Palette (RGB565):** Custom ginger tabby palette with dark stripes, cream belly, pure white bib and paws, emerald green eyes, and soft pink nose and ear accents.
+* **Hardware-Accelerated Span Blitter:** Runs 2× integer scaled (64×64 native to 128×128 screen pixels) using horizontal run-length span rendering (< 0.5 ms blit time on the ESP32-S3 dual-core).
+* **Direction-Aware Horizontal Flipping (`flipX`):** The sprite engine mirrors sprites horizontally in real time, allowing DigiCat to walk left and right and face aircraft without doubling memory footprint.
+* **9 Complete Animation Sequences:**
+  1. **Walk Cycle** (4 frames): Alternating paws, torso bounce, high tail sway.
+  2. **Sitting Idle** (4 frames): Biological breathing, natural 140ms blinks, occasional ear twitch.
+  3. **Happy Purr** (4 frames): Blissful squint smile, blushing rosy cheeks, floating love hearts, and acoustic purr chime.
+  4. **Aircraft Tracking** (2 frames): Turns towards plane bearing and looks high up at the sky.
+  5. **Snack Munching** (4 frames): Golden fish cracker on ground, crunching crumbs, licking whiskers clean.
+  6. **Sleeping Loaf** (4 frames): Curled up loaf pose with slow rhythmic breathing and rising *Zzz* particles.
+  7. **Playful Pounce / Jump** (4 frames): Crouch anticipation, parabolic leap (-32 px vertical lift), mid-air flight, cushion landing.
+  8. **Face Grooming** (4 frames): Paw lifting, licking paw pad, rubbing cheek, face wash over ear.
+  9. **Yoga Stretch** (2 frames): Downward cat stretch (front low, butt high) followed by tall rainbow arched back.
+
+### 2. Autonomous AI Cat Brain with Free Will
+Unlike static digital pets, DigiCat has autonomous decision-making:
+* **Multi-Side Entrance:** Whenever you swipe up to open the Pet Drawer, DigiCat can run in from either the left or right edge with a fast, energetic trot.
+* **Active Life on Screen:** Every 6–12 seconds, DigiCat chooses an activity on his own:
+  * Strolling to a new spot across the airfield deck (`X = 140..340`).
+  * Pouncing and leaping into the air after imaginary moths.
+  * Sitting and washing his face with his paw.
+  * Stretching his spine and claws with big cat yoga.
+* **Airfield Excursions:** DigiCat can decide to leave the screen to explore the airfield hangar or chase dragonflies outside. He leaves behind an animated radar pulse and a humorous status note in his speech bubble.
+* **Return When Called:** Tapping anywhere on the screen, clicking Feed/Pet, or tapping the chassis immediately summons DigiCat back! He rushes in at high speed, chirps happily (`BEEP_PET_CHIRP`), and greets you.
+
+### 3. Virtual Pet Mechanics & Aviation XP
+* **Live HUD Status:** Displays real-time **Happiness (0–100%)**, **Hunger (0–100%)**, and **XP** (flights tracked).
+* **Interactive Petting:** Continuous touch / drag petting creates a springy physical lean towards your finger with floating hearts and gentle purring vibration pulses.
+* **Treat Feeding:** Double-tap or tap the `[ 🍖 FEED TREAT ]` button to feed a crispy fish cracker snack, restoring hunger and happiness.
+* **Aviation Rank Progression:** Tracking overhead aircraft awards XP, promoting DigiCat through ranks:
+  * **Kitten Cadet** (*Mačací kadet / Kočičí kadet*)
+  * **Radar Navigator** (*Radarový navigátor*)
+  * **Airspace Ace** (*Letecké eso*)
+
+### 4. Google Gemini Live AI & Offline Fallback
+* **Google Gemini AI Integration:** Connect your free Gemini API key to generate witty, live contextual remarks in Slovak, Czech, or English tailored to current overhead flights, weather conditions, and hunger levels.
+* **100% Offline Intelligence:** Operates fully without internet using a rich built-in library of localized multilingual dialogues.
+
+---
+
+## 🖐️ Gesture & Control Guide
+
+| Action | Result |
+| :--- | :--- |
+| **Swipe Up from Bottom Edge** | Opens the full-screen DigiCat Pet Companion Drawer. |
+| **Tap anywhere on screen (when away)** | Calls DigiCat back from his airfield excursion! |
+| **Tap on DigiCat / [👋 PET / TALK]** | Pets DigiCat (triggers happy jump, blush, hearts, purring chirp). |
+| **Tap on [🍖 FEED TREAT]** | Drops a golden fish cracker for DigiCat to eat. |
+| **Swipe Down from Top Rim** | Closes the Pet Drawer. |
+
+---
+
+## 📜 Attribution & License
+DigiCat visual styling and virtual pet game mechanics are inspired by and credited to [aquascape123/digicat](https://github.com/aquascape123/digicat) under the **MIT License**.

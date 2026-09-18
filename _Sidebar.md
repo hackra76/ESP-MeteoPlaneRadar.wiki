@@ -1,5 +1,5 @@
 ### [ESP-MeteoPlaneRadar](Home)
-**v1.9.0** | ESP32-S3 Touch Radar
+**v2.0.0** | ESP32-S3 Touch Radar
 
 ---
 * **[Home](Home)**
@@ -11,6 +11,7 @@
 
 #### Device Features
 * **[Screens & Navigation](Screens-&-Navigation)**
+* **[Virtual Pet (DigiCat)](Virtual-Pet-DigiCat)**
 * **[Aircraft Radar (ADS-B)](Aircraft-Radar-\(ADS-B\))**
 * **[Weather Radar Providers](Weather-Radar-Providers)**
 * **[Web Interface & Settings](Web-Interface-&-Settings)**
