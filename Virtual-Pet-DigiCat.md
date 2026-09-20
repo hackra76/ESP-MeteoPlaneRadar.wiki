@@ -37,16 +37,16 @@
   10. **Paw Swatting & Overhead Scratching** (8 frames): Standing upright on hind legs, reaching paws high and executing alternating vertical paw swipes and scratches at overhead aircraft.
 
 ### 2. Live Overhead Aircraft Tracking & Paw Swatting
-* **Gliding Twin-Engine Jet:** When an aircraft is detected in the local airspace via ADS-B/radar, a custom $28\times14$ pixel art jet (rendered $2\times$ scale at $56\times28$ px) glides across the sky band ($Y = 175..205$).
+* **Gliding Twin-Engine Jet:** When an aircraft is detected flying overhead in close proximity ($\le 10\text{ km}$) via ADS-B/radar, a custom $28\times14$ pixel art jet (rendered $2\times$ scale at $56\times28$ px) glides across the sky band ($Y = 175..205$).
 * **Dual Contrails & Strobe Beacons:** Dual aerodynamic vapor contrails trail the aircraft across the sky with blinking red/green wingtip navigation strobes and a pill badge showing the flight's callsign and distance (`DLH123 · 8km`).
-* **Runway Flight Chasing:** DigiCat tracks the plane's flight path, turning and sprinting along the runway deck to stay directly beneath it.
+* **Runway Flight Chasing & Natural Cooldown:** DigiCat tracks the plane's flight path, turning and sprinting along the runway deck to stay directly beneath it. After an active swatting routine, a natural cooldown timer allows DigiCat to rest and resume independent activities.
 * **Paw Swipes & Claw Sparks (`CAT_STATE_SWAT`):** DigiCat rears up on hind paws and swats up at the jet. At the swipe apex, bright claw scratch sparks appear beneath the plane, accompanied by an avionics chirp as the aircraft performs an evasive altitude hop!
 * **Touch Interaction:** Tapping directly on the overhead jet triggers an evasive jet altitude dash and prompts DigiCat to perform a high leaping pounce (`CAT_STATE_JUMP`) to catch it.
 * **Perfect Speech Bubble Centering:** Speech bubble typography calculates exact vertical and horizontal bounding boxes, centering dialogues cleanly.
 
 ### 3. Airfield Runway Deck & 3D Cast Shadow
 * **Physical Runway Platform:** Asphalt deck between $Y = 342..382$ with dashed yellow centerline markings and perimeter beacon lights (amber on left, cyan on right).
-* **Dynamic Cast Shadow:** Soft feathered oval drop shadow directly under DigiCat's paws. During leaps and jumps (`CAT_STATE_JUMP`), the shadow remains on the runway surface, shrinking and fading with altitude for realistic 3D depth.
+* **Dynamic Cast Shadow:** Soft feathered oval drop shadow directly under DigiCat's paws without any hollow cutouts. During leaps and jumps (`CAT_STATE_JUMP`), the shadow remains on the runway surface, shrinking and fading with altitude for realistic 3D depth.
 * **Surface Weather Reactivity:** The runway dynamically reflects weather conditions: dark slate asphalt in fair weather, glossy reflective wet surface with raindrop splash rings during rain, and soft snow dust along the curb during snowfall.
 
 ### 4. Live Environmental Weather & Adaptive Accessories
@@ -55,10 +55,9 @@
   * **Rain:** 22 slanted rain streaks with angle reacting to device IMU tilt + ground splash ripples.
   * **Thunderstorms:** Fast heavy rain combined with periodic 70ms atmospheric lightning flashes and branching discharge bolts.
   * **Snowfall:** 22 soft snowflakes with sinusoidal wind drift and IMU tilt responsiveness.
-* **Weather-Adaptive DigiCat Accessories:**
-  * **Rain & Thunderstorms:** Bright yellow & red umbrella protecting DigiCat (pitched stand beside him while sleeping with bouncing droplets; held in paw when awake).
+* **Non-Destructive Weather Accessories:**
+  * **Rain & Thunderstorms:** Clean scanline-rendered yellow & red umbrella (`drawUmbrellaCanopy`) with zero destructive masks; pitched beach parasol shelter stands beside and above the sleeping cat loaf; handheld umbrella held upright in front paw during calm ground states (temporarily stowed during jumps, swats, and meals).
   * **Snow & Freezing Weather ($\le 2^\circ\text{C}$):** Cozy red & cream knit winter scarf with a fluttering tassel tail around DigiCat's neck.
-  * **Clear Skies:** Retro aviator goggles with cyan tinted lenses and leather strap perched on DigiCat's forehead.
 
 ### 5. Extended Night Wake & Natural Gradual Sleep
 * **2-Minute Night Wake Window:** Interacting with DigiCat during night hours (tapping, stroking, feeding, or calling him back) keeps him active and playful for 2 full minutes with full daytime autonomy (patrolling, jumping, stretching, grooming, tracking flights).
