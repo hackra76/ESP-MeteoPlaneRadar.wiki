@@ -1,6 +1,6 @@
 # Virtual Pet Companion: DigiCat 🐱
 
-**DigiCat** is a full-body animated pixel art virtual companion and tactical airfield co-pilot built directly into the **ESP-MeteoPlaneRadar**. Designed as an homage to classic retro virtual pets and inspired by [aquascape123/digicat](https://github.com/aquascape123/digicat) (MIT License), DigiCat lives right on your 2.1" round touchscreen display.
+**DigiCat** is a full-body animated virtual companion and tactical airfield co-pilot built directly into the **ESP-MeteoPlaneRadar**. Designed as an homage to classic retro virtual pets, DigiCat lives on your 2.1" round touchscreen display — powered by a professional **64×64 RGBA ginger cat sprite sheet** with **17 animation sequences and 113 frames**.
 
 ---
 
@@ -9,32 +9,46 @@
 <p align="center">
   <img src="media/digicat_walk.gif" width="13%" alt="DigiCat Walk" />
   <img src="media/digicat_jump.gif" width="13%" alt="DigiCat Jump" />
-  <img src="media/digicat_groom.gif" width="13%" alt="DigiCat Groom" />
-  <img src="media/digicat_stretch.gif" width="13%" alt="DigiCat Stretch" />
-  <img src="media/digicat_happy.gif" width="13%" alt="DigiCat Purr" />
+  <img src="media/digicat_groom.gif" width="13%" alt="DigiCat Lick Paw" />
+  <img src="media/digicat_stretch.gif" width="13%" alt="DigiCat Going to Sleep / Stretch" />
+  <img src="media/digicat_happy.gif" width="13%" alt="DigiCat Happy Tail Wag" />
   <img src="media/digicat_eat.gif" width="13%" alt="DigiCat Eat Snack" />
-  <img src="media/digicat_sleep.gif" width="13%" alt="DigiCat Sleeping Loaf" />
+  <img src="media/digicat_sleep.gif" width="13%" alt="DigiCat Sleeping" />
 </p>
 
 ---
 
 ## 🌟 Key Features
 
-### 1. Handcrafted 40-Frame Pixel Art Engine
-* **Retro 16-Color Palette (RGB565):** Custom ginger tabby palette with dark stripes, cream belly, pure white bib and paws, emerald green eyes, and soft pink nose and ear accents.
-* **Hardware-Accelerated Span Blitter:** Runs 2× integer scaled (64×64 native to 128×128 screen pixels) using horizontal run-length span rendering (< 0.5 ms blit time on the ESP32-S3 dual-core).
-* **Direction-Aware Horizontal Flipping (`flipX`):** The sprite engine mirrors sprites horizontally in real time, allowing DigiCat to walk left and right and face aircraft without doubling memory footprint.
-* **10 Complete Animation Sequences:**
-  1. **Walk Cycle** (4 frames): Alternating paws, torso bounce, high tail sway.
-  2. **Sitting Idle** (4 frames): Biological breathing, natural 140ms blinks, occasional ear twitch.
-  3. **Happy Purr** (4 frames): Blissful squint smile, blushing rosy cheeks, floating love hearts, and acoustic purr chime.
-  4. **Aircraft Tracking** (2 frames): Turns towards plane bearing and looks high up at the sky.
-  5. **Snack Munching** (4 frames): Golden fish cracker on ground, crunching crumbs, licking whiskers clean.
-  6. **Sleeping Loaf** (4 frames): Curled up loaf pose with slow rhythmic breathing and rising *Zzz* particles.
-  7. **Playful Pounce / Jump** (4 frames): Crouch anticipation, parabolic leap (-32 px vertical lift), mid-air flight, cushion landing.
-  8. **Face Grooming** (4 frames): Paw lifting, licking paw pad, rubbing cheek, face wash over ear.
-  9. **Yoga Stretch** (2 frames): Downward cat stretch (front low, butt high) followed by tall rainbow arched back.
-  10. **Paw Swatting & Overhead Scratching** (8 frames): Standing upright on hind legs, reaching paws high and executing alternating vertical paw swipes and scratches at overhead aircraft.
+### 1. Professional Hi-Res 64×64 Sprite Engine (v2.0.7+)
+* **113 frames across 17 animation sequences** sourced from a professional ginger tabby PACK sprite sheet, stored as RGB565 PROGMEM arrays (~904 KB, 14.7% of 6 MB app slot).
+* **3× Integer Scaled Rendering (192×192 px):** The hi-res span blitter scales each 64×64 sprite cell to 192×192 px on screen using pixel-perfect 3× integer scaling — crisp, artifact-free, < 0.5 ms render time on the ESP32-S3.
+* **Frame Interpolation (PIL + NumPy):** Walk cycle (6→12 frames), Happy tail wag (5→10 frames), and Sleep breathing (2→10 frames) are interpolated for smooth, fluid motion.
+* **Direction-Aware Horizontal Flipping (`flipX`):** The sprite engine mirrors sprites horizontally in real time, allowing DigiCat to face left or right without doubling memory footprint.
+* **17 Complete Animation Sequences:**
+
+| Array | Row | Description |
+| :--- | :---: | :--- |
+| `cat_idle` | 20 | Tail wag sit front — primary idle |
+| `cat_idle_lick` | 13 | Lick paw sitting front — groom sub-anim |
+| `cat_idle_meow` | 15 | Meow sit front — idle sub-anim |
+| `cat_idle_scratch` | 18 | Scratch sit left paw — idle fidget |
+| `cat_yawn` | 44 | Yawn sit front — drowsy / pre-sleep |
+| `cat_happy` | 20 | Tail wag sit front — happy / petted |
+| `cat_watch_plane` | 23 | Tail wag sit right — watching sky |
+| `cat_hiss` | 62 | Hiss front right — scared / defensive |
+| `cat_walk` | 6 | Walk right — patrol / leaving |
+| `cat_run` | 11 | Running right — entering fast |
+| `cat_going_to_sleep` | 7 | Going to sleep — transition / stretch |
+| `cat_sleep` | 46 | Sleep 1 right front — sleep loop |
+| `cat_eat` | 60 | Eat food stand right — eating |
+| `cat_swat` | 36 | Right paw swipe stand right — swat at plane |
+| `cat_jump` | 65 | Jump right — jump state |
+| `cat_cling` | 66 | On hind legs — cling to bezel rim |
+| `cat_slide` | 29 | Tail wag lie right — slide / surf |
+
+* **Idle Personality Cycling:** Every 4–10 seconds DigiCat randomly switches between tail-wag sitting (63%), licking paw (20%), meowing (10%), or scratching ear (7%) for a lively, unpredictable personality.
+* **Sleep Transition:** `cat_going_to_sleep` plays the full lying-down sequence before looping the `cat_sleep` breathing animation.
 
 ### 2. Live Overhead Aircraft Tracking & Paw Swatting
 * **Gliding Twin-Engine Jet:** When an aircraft is detected flying overhead in close proximity ($\le 10\text{ km}$) via ADS-B/radar, a custom $28\times14$ pixel art jet (rendered $2\times$ scale at $56\times28$ px) glides across the sky band ($Y = 175..205$).
