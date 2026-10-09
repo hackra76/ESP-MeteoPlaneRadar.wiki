@@ -13,10 +13,10 @@ This document addresses common questions, troubleshooting steps, and diagnostic 
 **A:** When zoomed into 10 km or 25 km, only flights within that immediate radius will be rendered. If your location is far from a major airport or busy terminal control area, low-altitude traffic may be sparse. Tap the range indicator to zoom out to 100 km or 250 km (Tactical mode) to view high-altitude transcontinental traffic.
 
 ### Q: Do I need an API key for ADS-B tracking?
-**A:** No! The tracking engine uses the community open data endpoint from `adsb.fi`, which does not require registration, personal API keys, or subscriptions.
+**A:** No! The tracking engine uses the community open data endpoints from **`adsb.fi`** and **`adsb.lol`**, neither of which requires registration, personal API keys, or subscriptions.
 
 ### Q: Why did eastern aircraft disappear at maximum zoom in older versions?
-**A:** Upstream `adsb.fi` API queries return flights ordered strictly by longitude (west to east). In firmware versions prior to `v1.5.8`, the buffer was capped at 100 aircraft, causing the parser to stop around 19.4°E longitude. Starting with **v1.5.8**, the buffer was increased to **250 aircraft** and equipped with distance-based dynamic sorting, ensuring full 360° coverage across all of Slovakia and Central Europe.
+**A:** Upstream ADS-B APIs return flights ordered strictly by longitude (west to east). In older legacy firmware, buffers were small and capped naively, which could stop processing before reaching eastern longitudes. In **v3.0.0**, the buffer tracks **250 simultaneous aircraft** with a real-time **distance-sorted dynamic insertion algorithm**, guaranteeing 100% full 360-degree coverage across all of Central Europe without directional bias.
 
 ---
 
@@ -26,7 +26,7 @@ This document addresses common questions, troubleshooting steps, and diagnostic 
 * **Cause**: The display driver or I2C I/O expander (`TCA9554`) did not complete initialization or experienced an I2C bus collision.
 * **Solution**:
   1. Unplug the USB-C cable, wait 3 seconds, and reconnect.
-  2. Ensure the pixel clock in `Display_ST7701.h` is set to `8 MHz` (higher frequencies such as 16 MHz cause PSRAM DMA contention during network traffic).
+  2. Ensure the pixel clock is configured to **8 MHz** in `Display_ST7701.h` (higher frequencies cause PSRAM DMA contention during high network traffic).
   3. The firmware includes an automatic display watchdog (`LCD_VsyncCount()` and `TCA9554_Verify()`) that automatically restarts the RGB panel if DMA frame output ever stalls.
 
 ### 2. Random Restarts or Brownout Detection
@@ -55,10 +55,10 @@ This document addresses common questions, troubleshooting steps, and diagnostic 
 * **Cause 4 - Quota Exceeded**: The free Google tier provides 10,000 quota units/day. The device polls efficiently (1 unit per check), so one device consumes <500 units/day.
 
 ### 6. Physical Screen Shift / Image Offset
-* **Cause**: In early firmware versions, NVS flash writes during auto-rotation stalled the PSRAM bus.
+* **Cause**: Desynchronization between ST7701 internal raster timings and ESP32-S3 RGB DMA clock.
 * **Solution**:
-  - Starting with **v1.9.8**, flash writes during screen cycling are eliminated, and factory timing porches (`VBP 8`, `HBP 10`, `HFP 50`) are calibrated.
-  - If a transient shift ever occurs, the driver automatically resynchronizes on the next VSYNC (`CONFIG_LCD_RGB_RESTART_IN_VSYNC`), or you can call `POST /api/display/resync` from the web portal to instantly restore perfect alignment without a reboot.
+  - In **v3.0.0**, the double-buffered LVGL 9 rendering pipeline completely eliminates NVS flash writes during screen cycling, and factory timing porches (`VBP 8`, `HBP 10`, `HFP 50`) are calibrated for zero drift.
+  - If a transient shift ever occurs, the driver automatically resynchronizes on the next VSYNC, or you can invoke `POST /api/display/resync` from the web portal to instantly restore perfect pixel alignment without a reboot.
 
 ### 7. SSL / HTTPS Connection Errors (`(-32512) Memory allocation failed`)
 * **Cause**: TLS handshakes in `mbedTLS` require 45–50 KB of contiguous internal SRAM (`MALLOC_CAP_INTERNAL`).

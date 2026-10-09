@@ -26,7 +26,7 @@ If you have Python and `esptool` installed:
 
 ```bash
 # Factory flash (cleans flash and writes full image at 0x0)
-esptool.py --chip esp32s3 -p COMx -b 921600 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_size 16MB 0x0 MeteoPlaneRadar-v1.5.8-factory.bin
+esptool.py --chip esp32s3 -p COMx -b 921600 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_size 16MB 0x0 MeteoPlaneRadar-v3.0.0-factory.bin
 ```
 *(Replace `COMx` with your actual serial port, e.g. `COM9` on Windows or `/dev/ttyACM0` on Linux/macOS).*
 
@@ -45,7 +45,7 @@ cd ESP-MeteoPlaneRadar
 ```
 
 ### 2. Build Firmware
-PlatformIO will automatically download the Espressif 32 platform and required library dependencies (`ArduinoJson`, `GFX Library for Arduino`, `PNGdec`, `U8g2_for_Adafruit_GFX`):
+PlatformIO will automatically download the Espressif 32 platform and required library dependencies (`LVGL 9.1`, `ArduinoJson 7`, `PNGdec`, `JPEGDEC`):
 
 ```bash
 pio run
@@ -54,7 +54,11 @@ pio run
 ### 3. Flash to Device
 Connect the board via USB-C and run:
 
-```bash
+```powershell
+# In PowerShell (Windows):
+$env:PYTHONIOENCODING="utf8"; pio run -t upload
+
+# In bash (Linux/macOS):
 pio run -t upload
 ```
 

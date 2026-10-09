@@ -9,13 +9,13 @@
 | Component | Specification | Description |
 | :--- | :--- | :--- |
 | **SoC** | Espressif ESP32-S3-WROOM-1 | Dual-core 32-bit Xtensa LX7 @ 240 MHz |
-| **Flash** | 16 MB SPI Flash | High-capacity flash partitioned for dual 3.2MB OTA apps + NVS |
-| **PSRAM** | 8 MB Octal-SPI (OPI) PSRAM | High-speed memory used for zero-copy double-buffered framebuffers and ADS-B caching |
+| **Flash** | 16 MB SPI Flash | High-capacity flash partitioned for dual 6.0 MB OTA apps (`app0` / `app1`) + NVS + SPIFFS |
+| **PSRAM** | 8 MB Octal-SPI (OPI) PSRAM | High-speed memory used for double-buffered LVGL 9 framebuffers (2× 480×480) and ADS-B caching |
 | **Display** | 2.1-inch Round IPS LCD | 480 × 480 resolution, full 16-bit 65K colors (RGB565), wide viewing angles |
-| **Display Driver**| Sitronix ST7701 | 3-wire SPI for command setup + 16-bit parallel RGB interface for high-speed video DMA |
+| **Display Driver**| Sitronix ST7701 | 3-wire SPI for command setup + 16-bit parallel RGB interface (8 MHz pixel clock) with DMA transfers |
 | **Touchscreen** | Hynitron CST820 | Capacitive touch controller with gesture and multi-point support |
-| **I/O Expander** | TCA9554PWR | I2C GPIO expander driving LCD reset, touch reset, LCD chip select, and panel power |
-| **RTC** | NXP PCF85063 | Ultra-low power real-time clock (I2C) |
+| **I/O Expander** | TCA9554PWR | I2C GPIO expander driving LCD reset, touch reset, LCD chip select, and active buzzer |
+| **RTC** | NXP PCF85063 | Ultra-low power real-time clock (I2C) with optional supercapacitor backup (3.3V, 1.0–1.5 F) |
 | **IMU** | QST QMI8658 | 6-axis inertial measurement unit (accelerometer + gyroscope) |
 | **Connectivity** | 2.4 GHz Wi-Fi (802.11 b/g/n) & BLE 5.0 | Integrated PCB antenna |
 | **Power** | 5V DC via USB-C or headers | Typical operating current: 280–420 mA |
@@ -35,7 +35,6 @@ The ST7701 utilizes a hybrid interface: SPI is used during boot initialization t
 | **LCD_MOSI** | `GPIO 1` | Serial data out for ST7701 commands |
 | **LCD_CS** | `EXIO 3` | Chip Select driven via TCA9554 I/O Expander |
 | **LCD_RST** | `EXIO 1` | Hardware reset driven via TCA9554 I/O Expander |
-| **LCD_PWR** | `EXIO 8` | Display power rail control via TCA9554 |
 
 #### 16-Bit RGB Interface (esp_lcd_panel_rgb)
 | Signal | GPIO | Description |
@@ -61,16 +60,16 @@ The I2C bus operates at 400 kHz (`Wire` interface) and connects all on-board dig
 
 | Peripheral | I2C 7-bit Address | Interrupt Pin / Extra Lines |
 | :--- | :---: | :--- |
-| **TCA9554PWR (I/O Expander)** | `0x20` | Controls board reset lines and LCD power |
+| **TCA9554PWR (I/O Expander)** | `0x20` | Controls board reset lines and active buzzer |
 | **CST820 (Capacitive Touch)** | `0x15` | `GPIO 16` (Interrupt), `EXIO 2` (Reset) |
-| **PCF85063 (RTC)** | `0x51` | Backup battery powered real-time clock |
+| **PCF85063 (RTC)** | `0x51` | Real-time clock (optional supercapacitor backup) |
 | **QMI8658 (IMU 6-Axis)** | `0x6B` | Accelerometer & Gyroscope |
 
 #### TCA9554 I/O Expander Pin Assignment
 * **`EXIO 1`**: `LCD_RST` (Active LOW panel reset)
 * **`EXIO 2`**: `TOUCH_RST` (Active LOW touch reset)
 * **`EXIO 3`**: `LCD_CS` (ST7701 chip select)
-* **`EXIO 8`**: `LCD_PWR` (Power regulator enable for the panel)
+* **`EXIO 8`**: `EXIO_BUZZER` (Active buzzer driver transistor)
 
 ---
 

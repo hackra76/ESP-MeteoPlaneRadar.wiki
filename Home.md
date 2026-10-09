@@ -2,33 +2,36 @@
 
 **ESP-MeteoPlaneRadar** is an open-source, touch-operated tactical flight tracking and meteorological radar station designed specifically for the **ESP32-S3** paired with a **round 2.1-inch 480x480 IPS capacitive touch display** (Waveshare ESP32-S3-Touch-LCD-2.1 / ST7701 / CST820).
 
-The device tracks real-time aircraft overhead via ADS-B networks and renders precipitation radar composites from **SHMÚ**, **RainViewer**, and **ČHMÚ**, complete with real-time aircraft photo fetching from Planespotters.net, captive portal Wi-Fi provisioning, and a fully featured responsive Web Dashboard.
+Powered by a double-buffered **LVGL 9.1 rendering pipeline** running in 8 MB Octal PSRAM, the station tracks live aircraft overhead via ADS-B networks (`adsb.fi` / `adsb.lol`), streams animated precipitation radar composites (**SHMÚ**, **RainViewer**, **ČHMÚ**), provides tactical acoustic sonar sweeps, tracks the ISS in 3D, monitors financial markets and YouTube analytics, and features an interactive **DigiCat** virtual pet flight co-pilot.
 
 ---
 
-## 🚀 Key Highlights
+## 🚀 Key Highlights (v3.0.0)
 
 | Feature | Description |
 | :--- | :--- |
-| **ADS-B Tactical Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with proximity prioritization, heading vectors, altitude color coding, and climb/descent indicators. |
-| **DigiCat Pixel Art Companion** | Full-screen interactive companion drawer (Swipe Up) featuring 40-frame pixel art DigiCat, runway tarmac deck, 3D cast shadow, dynamic live weather effects (night stars, slanted rain, lightning, snow), non-destructive weather-adaptive accessories, overhead aircraft tracking with paw swatting & pounce leaps, extended 2-min night wake with gradual sleep wind-down, treat feeding, and Gemini Live AI thoughts. |
-| **YouTube Channel Analytics** | Live channel telemetry powered by YouTube Data API v3: subscriber count in bold 32px `FONT_HERO` typography, total views with video count chip, and latest uploaded video stats with NEW badge. |
-| **ISS Orbit Tracker** | Space situational awareness tracking the International Space Station on a 320×160 world map with astronomical day/night solar terminator, orbit ground tracks, line-of-sight footprint, next pass countdown, and Control Center alert toggle. |
-| **Financial Markets & Crypto** | Real-time tracking of 4 customizable market tickers (ETFs, Stocks, Commodities, Crypto, Forex) via Yahoo Finance v8 with interactive sparkline price charts. |
-| **Precipitation Nowcasting (TREC)** | 2D spatial cross-correlation vector analysis tracks precipitation cells between radar frames, alerting **strictly when precipitation is moving towards your location** ($v_{radial} > 0$, miss distance $\le 15\text{ km}$, $\text{ETA} \le 60\text{ min}$). |
+| **LVGL 9 Double-Buffered Engine** | Hardware-accelerated UI pipeline running dual 480×480 framebuffers in PSRAM with DMA transfers, achieving smooth 30+ FPS animations, zero flicker, and native anti-aliasing. |
+| **Luxury Astronomical Chronograph** | Handcrafted Swiss watchface featuring a 24-hour solar twilight perimeter arc with orbiting Sun glyph and golden hour bands, photorealistic 3D raymarched lunar sphere with embedded NASA LROC albedo texture, outdoor temperature trend sparkline subdial, and an orbiting 30 FPS electric-blue seconds bead with Gaussian bloom arc. |
+| **Glass Cockpit ADS-B Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with 360° aviation compass rose bezel, forward 1-minute velocity vector leader lines, selectable target styles (aerodynamic vector chevrons vs. silhouettes), floating stacked avionics callouts, and metric/aviation unit scaling. |
+| **Aero Glass Flight Deck HUD** | Tap any aircraft on screen for full telemetry card and live airframe photo from Planespotters.net; tap the photo for an aspect-fit, edge-to-edge Aero Glass HUD with zero truncation and live avionics overlay. |
+| **Multi-Provider Map Underlays** | Seamlessly toggle between offline high-speed vector European borders & cities (`EuBorder`) and online raster map tiles (Esri World Dark Gray Canvas, OpenStreetMap Standard). |
+| **Tactical Sonar Screen** | Cold War tactical phosphor green CRT radar sweep (25 FPS) with analog phosphor persistence decay, Doppler velocity color encoding (Closing cyan, Opening amber, Cross-track green), acoustic contact ping, and 3 view modes (Classic PPI sweep, Split view with BTR waterfall spectrogram, Full-height Waterfall). |
+| **Combined Tactical Radar** | Real-time precipitation radar composite fused with live ADS-B flight telemetry on a single tactical screen with glass cockpit avionics. |
+| **Precipitation Nowcasting (TREC)** | 2D spatial cross-correlation vector analysis tracks precipitation cells between radar frames, alerting strictly when precipitation is moving towards your location ($v_{radial} > 0$, miss distance $d_\perp \le 6\text{ km}$, $\text{ETA} \le 35\text{ min}$). |
 | **Precipitation Classification** | Automatically classifies approaching fronts into **Rain**, **Sleet**, **Snow**, or severe **Hail** ($>50\text{ dBZ}$) using radar reflectivity and local temperature telemetry. |
-| **Daily Flight Traffic Statistics** | Dedicated display screen tracking 24-hour airspace records in PSRAM: unique aircraft count, peak speed, maximum distance, altitude envelope, and total ADS-B messages. |
+| **3D Orbital Space Command (ISS)** | Real-time 3D orthographic spherical Earth projection with Rayleigh atmospheric limb scattering halo, real-time Day/Night solar terminator shading, orbital ground track, radio footprint circle, and 3 view modes (3D ISS, 3D Home, 2D Map). |
+| **DigiCat Virtual Pet Companion** | Full-screen interactive companion drawer (Swipe Up or Control Center) powered by 64×64 RGBA ginger cat sprites (**247 frames across 38 animation sequences**, rendered at 3× scale / 192×192 px). Includes Top Gun **Aero-Cat flight deck co-pilot mode** with aviator sunglasses, mini radar scope, real-time 6-axis IMU attitude telemetry (pitch, roll, gyro heading), weather-reactive accessories, overhead flight tracking with paw swatting & evasion hops, treat feeding, and Google Gemini Live AI thoughts. |
+| **Financial Markets & Crypto** | Real-time tracking of up to 8 customizable market tickers (ETFs, Stocks, Commodities, Crypto, Forex) via Yahoo Finance v8 with interactive sparkline and candlestick charts. |
+| **YouTube Channel Analytics** | Live channel telemetry powered by YouTube Data API v3: subscriber count in bold 32px `FONT_HERO` typography, total views with video count chip, and latest uploaded video stats with NEW badge. |
+| **Daily Flight Traffic Statistics** | Dedicated display screen tracking 24-hour airspace records in PSRAM across 6 detection scopes: unique aircraft count, peak speed, maximum distance, altitude envelope, and total ADS-B messages. |
 | **Overhead Aircraft Alert** | Cylindrical proximity detection for aircraft flying directly overhead (customizable 1–50 km radius) with Clock face badges and acoustic chimes. |
-| **Active Buzzer System** | Onboard acoustic alerts for emergency squawks, watched flights, overhead passes, approaching storms, hourly chimes, and touch feedback with automatic night-time mute. |
+| **Active Buzzer System** | Onboard acoustic alerts for emergency squawks (`7500`/`7600`/`7700`), watched flights, overhead passes, approaching storms, sonar sweeps, hourly chimes, and touch clicks with automatic night-time mute. |
 | **Ultra Night Mode** | Deep-red sleep monochrome mode running at ultra-low backlight brightness (0.5%) to preserve dark-adapted vision and eliminate room glow. |
+| **Quick Control Center** | Top pull-down panel with direct toggles for brightness, night mode, buzzer, flight trails, target blip styles, map underlays, sonar ping, and DigiCat launcher. |
+| **Floating Translucent Zoom Controls** | Circular glass `+` and `-` buttons that appear on right-edge touch on radar screens and auto-hide after 3.5s, eliminating accidental zoom during swipes. |
 | **Remote Screen Capture** | One-click uncompressed 24-bit BMP screenshot capture directly from the display framebuffer over the web interface. |
-| **Triple Weather Providers** | Seamless precipitation radar integration featuring **SHMÚ** (Slovakia high-res composite), **RainViewer** (Global radar/satellite tiles), and **ČHMÚ** (Czech Republic radar). |
-| **Planespotters.net Photo Fetch** | Tap any aircraft on screen to retrieve registration details, aircraft type, operator, and high-resolution spotter photo directly from the Planespotters API. |
-| **Smart Modal Auto-Close** | Aircraft info and photo cards automatically dismiss after an idle period (default: 10 seconds post-load) so your radar overview is never blocked indefinitely. |
-| **Responsive Web Dashboard** | Modern web interface for live map visualization, coordinate configuration, provider selection, metric/imperial unit toggling, and firmware updates. |
-| **Emergency Squawk Alert** | Automatic auto-switching to Tactical screen when transponder codes `7500` (hijack), `7600` (radio loss), or `7700` (emergency) are detected, featuring auto-centering and red/white warning halos. |
-| **Wi-Fi Captive Portal** | Seamless first-time Wi-Fi setup via built-in SoftAP with auto-redirecting captive portal (defaults to English on initial boot). |
-| **Over-The-Air (OTA) Updates** | Simple one-click binary flashing directly over Wi-Fi without needing a USB cable. |
+| **Responsive Web Dashboard** | Modern web interface for live map visualization, coordinate configuration, provider selection, metric/imperial unit toggling, live serial monitor, and firmware updates. |
+| **Wi-Fi Captive Portal & OTA** | Seamless first-time Wi-Fi setup via built-in SoftAP with auto-redirecting captive portal and one-click GitHub OTA updates. |
 
 ---
 
@@ -42,9 +45,10 @@ Use the sidebar navigation or explore the following sections:
 * **[Initial Setup & Wi-Fi](Initial-Setup-&-WiFi)** – Captive portal Wi-Fi configuration, mDNS network discovery, and connection verification.
 
 ### 📱 Features & Operation
-* **[Screens & Navigation](Screens-&-Navigation)** – Detailed breakdown of the Tactical, Compass, Weather, Aircraft Detail, and Diagnostics views.
-* **[Aircraft Radar (ADS-B)](Aircraft-Radar-\(ADS-B\))** – In-depth explanation of ADS-B data parsing, capacity management, proximity retention, and altitude scales.
-* **[Weather Radar Providers](Weather-Radar-Providers)** – Technical details on SHMÚ, RainViewer, and ČHMÚ radar layers, color dBZ scales, and automatic fallback.
+* **[Screens & Navigation](Screens-&-Navigation)** – Complete guide to the 11 operational screens, touch gestures, Quick Control Center, and zoom controls.
+* **[Virtual Pet (DigiCat)](Virtual-Pet-DigiCat)** – Comprehensive guide to DigiCat v3.0.0, Aero-Cat co-pilot mode, IMU attitude telemetry, animations, weather reactivity, and Gemini AI.
+* **[Aircraft Radar (ADS-B)](Aircraft-Radar-\(ADS-B\))** – In-depth explanation of ADS-B data parsing, capacity management, proximity retention, glass cockpit styling, and altitude scales.
+* **[Weather Radar Providers](Weather-Radar-Providers)** – Technical details on SHMÚ, RainViewer, and ČHMÚ radar layers, color dBZ scales, TREC nowcasting, and automatic fallback.
 * **[Web Interface & Settings](Web-Interface-&-Settings)** – Complete guide to the integrated Web GUI, parameters, and REST API endpoints.
 
 ### ❓ Troubleshooting & Reference
@@ -55,9 +59,11 @@ Use the sidebar navigation or explore the following sections:
 ## ⚡ Quick Specs
 
 - **Microcontroller**: Espressif ESP32-S3-WROOM-1 (Dual-core Xtensa LX7 @ 240 MHz)
-- **Flash & Memory**: 16 MB Quad-SPI Flash, 8 MB Octal-SPI PSRAM
-- **Display**: Round 2.1" 480x480 IPS RGB LCD (ST7701 controller, 16-bit parallel RGB interface)
+- **Flash & Memory**: 16 MB Quad-SPI Flash (dual 6 MB OTA partitions), 8 MB Octal-SPI PSRAM
+- **Display**: Round 2.1" 480x480 IPS RGB LCD (ST7701 controller, 16-bit parallel RGB interface with 8 MHz pixel clock)
+- **Graphics Pipeline**: LVGL 9.1 double-buffered in PSRAM with DMA transfers
 - **Touch**: Capacitive touch controller (CST820, I2C interface)
-- **Peripherals**: TCA9554 GPIO expander, QMI8658 6-axis IMU, PCF85063 RTC
+- **Peripherals**: TCA9554 GPIO expander, QMI8658 6-axis IMU, PCF85063 RTC, Active Buzzer
 - **Power**: 5V DC via USB Type-C (~250–380 mA typical)
-- **Framework**: Arduino-ESP32 / PlatformIO
+- **Framework**: PlatformIO / Arduino-ESP32
+

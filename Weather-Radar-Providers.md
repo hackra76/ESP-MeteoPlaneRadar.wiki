@@ -53,18 +53,19 @@ The bottom of the screen features an interactive color bar representing radar re
 
 ---
 
-## ⚡ Technical Data Pipeline
+## ⚡ Technical Data Pipeline & Memory Safety
 
 1. **Tile Fetching**: Radar imagery is requested via chunked HTTPS requests using connection pooling.
-2. **PNG / RGB Decoding**: PNG tiles are decompressed on the fly using the hardware-accelerated `PNGdec` library directly into a PSRAM canvas.
-3. **Coordinate Projection**: Mercator or national azimuthal coordinate projections are mapped onto the 480x480 circular display buffer with geographic cropping centered on your home coordinates.
-4. **Vector Overlay**: National borders and city labels (`SkCitiesData.h` / `CzCitiesData.h`) are rendered on top of the weather layer for instant geographic orientation.
+2. **Zero-Fragmentation Row Downsampling**: Rather than allocating enormous intermediate image canvases, the decoder dynamically downsamples image rows on the fly, capping the PSRAM working buffer to **307 KB per frame**. This completely eliminates PSRAM heap fragmentation and crashes during extended radar playback loops.
+3. **Double-Buffered Rendering (LVGL 9.1)**: Double-buffered framebuffers in PSRAM with DMA transfers provide temporal cross-dissolve transitions between animation frames with isotropic circular masking.
+4. **Coordinate Projection**: Mercator or national azimuthal coordinate projections are mapped onto the 480×480 circular display buffer with geographic cropping centered on your home coordinates.
+5. **Vector Overlays**: National borders and major city landmarks (`SkCitiesData.h` / `CzCitiesData.h`) are rendered on top of the weather layer for instant geographic orientation.
 
 ---
 
 ## 🌧️ Approaching Precipitation Detection & Nowcasting (TREC)
 
-Starting in firmware **v1.6.0**, the weather engine includes an autonomous **Tracking Radar Echoes by Correlation (TREC)** algorithm:
+The weather engine includes an autonomous **Tracking Radar Echoes by Correlation (TREC)** algorithm:
 
 ### 1. Vector Motion Analysis
 - Downsamples sequential radar frames to a $32 \times 32$ reflectivity grid.
@@ -74,18 +75,17 @@ Starting in firmware **v1.6.0**, the weather engine includes an autonomous **Tra
 ### 2. Strict Impact Geometry (Zero False Alarms)
 To eliminate nuisance alerts from storms passing harmlessly in the distance:
 - **Radial Approach Velocity**: Must be strictly positive ($v_{radial} > 0$). Storms moving away or drifting parallel are immediately ignored.
-- **Cross-Track Miss Distance**: The projected path must pass within $d_\perp \le 15\text{ km}$ of your home coordinates.
-- **Time to Arrival (ETA)**: Must be within 60 minutes.
+- **Cross-Track Miss Distance**: The projected path must pass within $d_\perp \le 6\text{ km}$ of your home coordinates.
+- **Time to Arrival (ETA)**: Must be within **35 minutes** ($1 \le \text{ETA} \le 35\text{ min}$).
 
 ### 3. Precipitation Classification
-Using local outdoor temperature from the Open-Meteo API and radar reflectivity:
-- **Hail**: Peak reflectivity exceeds $50\text{ dBZ}$.
+Using local outdoor temperature from Open-Meteo and radar reflectivity:
+- **Hail / Severe Storm**: Peak reflectivity exceeds $50\text{ dBZ}$ (or raw intensity $\ge 235$).
 - **Snow**: Precipitation detected at temperature $T \le 1.0^\circ\text{C}$.
 - **Sleet / Freezing Rain**: Temperature between $1.0^\circ\text{C}$ and $3.0^\circ\text{C}$.
 - **Rain**: Standard liquid precipitation.
 
 ### 4. Alert Displays
-- **Clock Face**: Warning widget showing the precipitation icon, type, distance, and live ETA countdown.
-- **Meteoradar Screen**: Top warning banner and a directional motion arrow showing front speed and heading.
-- **Buzzer**: Distinctive acoustic chime (`BEEP_PRECIP`).
-
+- **Clock Face**: Warning widget showing precipitation type icon, distance, bearing, and live ETA countdown. Tapping jumps to Meteoradar.
+- **Meteoradar Screen**: Top warning banner and directional motion arrow indicating storm speed and heading.
+- **Active Buzzer**: Distinctive acoustic chime on new approaching alert.

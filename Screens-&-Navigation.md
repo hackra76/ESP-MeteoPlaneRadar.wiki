@@ -1,6 +1,6 @@
 # Screens & Touch Navigation
 
-**ESP-MeteoPlaneRadar** provides a fluid, touch-optimized user interface designed specifically for the round 480x480 screen. The firmware features nine main operational screens, plus quick control overlays and interactive aircraft inspection modals.
+**ESP-MeteoPlaneRadar** provides a fluid, touch-optimized user interface designed specifically for the round 480×480 screen. Powered by the double-buffered **LVGL 9.1 rendering pipeline**, the firmware features eleven main operational screens, quick control overlays, auto-hiding zoom controls, and an interactive virtual companion drawer.
 
 ---
 
@@ -8,168 +8,182 @@
 
 | Gesture / Zone | Action |
 | :--- | :--- |
-| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `YouTube` ↔ `Info` ↔ `Settings`). |
-| **Pull Down from Top Edge** | Open the on-screen **Quick Control Center** drawer (brightness, night mode, buzzer, ISS alert, screen toggles). |
-| **Swipe Up from Bottom Edge** | Open the full-screen **Interactive Pet Companion Drawer** (DigiCat, Aero Cat, Radar Shiba, Cyber Eyes). |
-| **Within Pet Drawer** | **Tap Pet:** Pet / show affection (instant purr/bark dialogue, blush, bounce).<br>**Double-Tap:** Feed treat snack (golden fish cracker, restores hunger & happiness).<br>**Swipe Down / Tap Header:** Closes the drawer. |
-| **Tap Range Selector (Bottom Center)** | Cycle radar zoom / range radii (e.g., 25 km → 50 km → 100 km → 250 km / Country View). |
-| **Tap Radar Provider Badge (Weather Screen)** | Directly switch between active weather radar providers (**SHMÚ** ↔ **RainViewer** ↔ **ČHMÚ**). |
-| **Tap Aircraft Icon** | Open the interactive **Aircraft Detail & Planespotting Photo modal**. |
-| **Tap Modal or Anywhere Outside** | Immediately dismiss photo/detail modal and return to radar view. |
+| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Sonar` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `YouTube` ↔ `Info` ↔ `Settings`). |
+| **Pull Down from Top Edge** | Open the on-screen **Quick Control Center** drawer (brightness slider, night mode, buzzer, flight trails, target blip styles, map underlays, sonar ping, DigiCat launcher). |
+| **Swipe Up from Bottom Edge** | Open the full-screen **DigiCat Virtual Pet Companion Drawer** (Aero-Cat flight deck co-pilot). |
+| **Within DigiCat Drawer** | **Tap Pet:** Affection / petting (instant happy dialogue, blush, bounce, audio chirp).<br>**Double-Tap / Feed Button:** Feed golden fish cracker treat (restores hunger & happiness).<br>**Swipe Down / Tap Header:** Closes the drawer. |
+| **Tap Right Flank Zone (Radars)** | Reveal floating translucent `+` / `-` zoom buttons (auto-hide after 3.5s). |
+| **Tap `+` / `-` Zoom Buttons** | Zoom in / zoom out radar range (14 km → 25 km → 50 km → 100 km → 200 km). |
+| **Tap Radar Provider Badge (Weather)** | Directly cycle between active weather radar providers (**SHMÚ** ↔ **RainViewer** ↔ **ČHMÚ**). |
+| **Tap Bottom Subdial (Clock)** | Jump directly to the Weather Forecast screen. |
+| **Tap Alert Banner (Clock)** | Jump directly to Planes (overhead flight alert) or Weather Radar (approaching storm alert). |
+| **Tap Aircraft Target** | Open the interactive **Aircraft Detail & Planespotting Photo card**. |
+| **Tap Aircraft Photo** | Expand to full-screen **Aero Glass Flight Deck HUD** (aspect-fit, zero truncation, live avionics telemetry overlay). |
+| **Tap Anywhere Outside Modal / HUD** | Immediately dismiss photo card or HUD and return to radar view. |
 
 ---
 
 ## 🖥️ The Main Screens
 
-### 1. 🕒 Clock & Astro Screen (`SCREEN_CLOCK_I`)
-Designed for bedside or desktop ambient display when radar activity is quiet:
-- **Time & Date**: Synchronized via NTP with automatic Daylight Saving Time (DST).
-- **Outdoor Temperature & Weather**: Current local weather conditions and outdoor sensor data.
-- **Sun & Moon Cycles**: Dynamic sunrise, sunset, dusk, dawn calculations, and current lunar phase.
-- **Approaching Precipitation Widget**: When precipitation is moving towards your location, displays a warning badge with precipitation type (Rain, Sleet, Snow, Hail), distance, bearing, and live ETA countdown in minutes. Tapping the widget navigates directly to the Weather Radar.
-- **Overhead Aircraft Widget**: Displays callsign, altitude, and distance badge when an aircraft enters the configurable overhead radius (1–50 km).
+### 0. 🕒 Luxury Astronomical Chronograph (`SCREEN_CLOCK_I`)
+Handcrafted Swiss luxury watchface designed for bedside or ambient desktop display:
+- **24-Hour Solar Twilight Perimeter Arc**: Outer ring displaying real-time solar progression (Noon at 12 o'clock, Midnight at 6 o'clock), astronomical sunrise and sunset markers, 24K gold morning/evening golden hour bands, and a dynamic Sun glyph orbiting in real-time according to local solar time.
+- **Photorealistic 3D Moon Phase Complication**: Top aperture featuring an embedded 92×92 photographic NASA LROC lunar albedo texture rendered with analytical 3D Lambertian diffuse lighting, limb darkening, smooth phase terminator shadow, and real-time illumination percentage.
+- **Outdoor Temperature Trend Subdial**: Bottom complication with 12 rose-gold radial hour ticks, outdoor temperature, and an electric-blue area sparkline trend curve with glowing end bead. Tapping this subdial jumps directly to the 3-day Weather Forecast.
+- **Dynamic Seconds Orbit & Bloom**: Concentric electric-blue ring with smooth orbiting luminous seconds bead (~30 FPS) leaving an active Gaussian bloom arc trailing from 12 o'clock to the current second.
+- **Approaching Precipitation Widget**: When precipitation moves towards your location, displays a warning badge with precipitation type (Rain, Sleet, Snow, Hail), distance, bearing, and live ETA countdown in minutes. Tapping navigates directly to Weather Radar.
+- **Overhead Aircraft Widget**: Displays callsign, altitude, and distance badge when an aircraft enters the configurable overhead cylinder (1–50 km). Tapping navigates directly to Planes radar.
 
-### 2. 🧭 Compass / Circular Aircraft Radar (`SCREEN_PLANES_I`)
+### 1. 🧭 Glass Cockpit ADS-B Radar (`SCREEN_PLANES_I`)
 A polar 360° radar view centered on your exact geographic location:
-- **Concentric Range Rings**: Clear distance markers radiating from your home coordinates.
-- **Directional Bearing Markers**: Cardinal compass points (N, E, S, W) and 30-degree azimuth ticks.
-- **Heading Vectors**: Small directional pointers indicating each aircraft's heading and speed.
-- **Relative Elevation & Proximity**: Color-coded targets based on altitude.
+- **360° Aviation Compass Rose Bezel**: High-contrast compass bezel with degree ticks and cardinal points.
+- **Range Rings & Distance Scaling**: Concentric distance rings radiating from your home station with configurable ranges (14 km to 200 km).
+- **Target Blip Styling**: Choose between Glass Cockpit aerodynamic vector chevrons (with combat jet double-chevrons) and classic aircraft silhouettes.
+- **Forward Velocity Vectors**: 1-minute forward ground track leader lines with speed indicator pip showing future position.
+- **Stacked Avionics Callouts**: Uncluttered 3-line floating data tags (Callsign or ORIG>DEST, Altitude & vertical rate trend, Ground speed & route) with metric/aviation unit scaling.
+- **Special Flight Detection**: Glowing target rings and top alert banners for Rescue flights (green), VIP/Government (gold), Heavy jets (cyan), and Military aircraft (red).
+- **Multi-Provider Map Underlays**: Toggle between high-speed vector European borders & cities (`EuBorder`) and online raster map tiles (Esri World Dark Gray Canvas, OpenStreetMap Standard).
 
-### 3. 🌧️ Meteoradar / Weather Screen (`SCREEN_METEO_I`)
-Real-time high-resolution precipitation radar map:
-- **Dynamic Provider Badges**: The center loading badge indicates exactly which provider is active (`SHMÚ`, `RainViewer`, or `ČHMÚ`).
-- **Nowcasting Motion Vector Arrow**: When storm cells are detected, a vector arrow on the radar shows storm motion speed and direction.
-- **Approaching Storm Banner**: A prominent warning banner appears at the top if precipitation is on an impact path towards your station, showing speed, bearing, and estimated time of arrival (ETA).
-- **Reflectivity Legend**: Bottom-screen scale showing precipitation intensity in **dBZ** (from light drizzle in blue to severe storm/hail in pink/white).
-- **Radar Animation Loop**: Cycles through the latest radar frames to show storm velocity and track.
-- **Automatic Fallback**: If SHMÚ or ČHMÚ experiences API maintenance, the radar seamlessly switches to RainViewer global composite.
+### 1b. ✈️ Aircraft Detail Card & Aero Glass HUD
+Tapping any aircraft target on Planes, Tactical, or Sonar opens the flight inspection interface:
+- **Aircraft Detail Modal**:
+  - Displays callsign, registration (`OM-ABC`), ICAO hex, aircraft type code and full model name (e.g., *B738 – Boeing 737-800*), airline operator, departure/arrival airports (`BTS → LHR`), altitude, ground speed, and vertical speed.
+  - Asynchronously fetches real-time spotter photos from **Planespotters.net**.
+  - Smart 10-second auto-close timer ensures radar is never blocked indefinitely.
+- **Aero Glass Flight Deck HUD**:
+  - Tapping the aircraft photo opens an aspect-fit, edge-to-edge full-screen glass cockpit HUD with zero truncation.
+  - Overlays live avionics telemetry across the photo: callsign badge, altitude, ground speed, vertical speed indicator, and route.
+  - Tap anywhere to dismiss instantly.
 
-### 4. 🗺️ Tactical Airspace Radar (`SCREEN_TACTICAL_I`)
-Full tactical airspace situational display:
-- **Country-Wide & Regional Zoom**: Range options from local (10–50 km) up to maximum zoom (covering the entire territory of Slovakia, Czechia, and neighboring borders).
-- **250 Aircraft Tracking**: Capable of tracking up to 250 simultaneous aircraft across the entire sky without eastern blindspots.
-- **Flight Vectors & Altitude Tags**: Displays callsign/flight number, altitude in thousands of feet, ground speed, and climb/descent rate.
-- **Emergency Auto-Focus & Halos**: Automatically switches to Tactical view when an emergency squawk (`7500`/`7600`/`7700`) is detected, centers the view on the plane, and highlights it with pulsating red/white halos while pausing screen auto-rotation for 60 seconds.
-- **Geographic Boundaries**: Vector border overlays showing national borders and major geographic landmarks.
+### 2. 🌧️ Meteoradar / Weather Screen (`SCREEN_METEO_I`)
+Real-time high-resolution precipitation radar composite:
+- **Dynamic Provider Badges**: Tap the center badge to switch between **SHMÚ** (Slovakia), **RainViewer** (Global composite), and **ČHMÚ** (Czech Republic).
+- **Zero-Fragmentation Row Downsampling**: Memory-safe streaming pipeline capping PSRAM tile buffer to 307 KB per frame, preventing memory fragmentation during wide radar loops.
+- **Nowcasting Motion Vector Arrow**: When storm cells are detected, an animated vector arrow displays storm motion speed and direction.
+- **Approaching Storm Banner**: Displays speed, bearing, and estimated time of arrival (ETA $\le 35\text{ min}$, miss distance $d_\perp \le 6\text{ km}$).
+- **Reflectivity Legend**: Bottom-screen scale showing precipitation intensity in **dBZ** (from light drizzle in cyan to severe storm/hail in magenta/white).
+- **Radar Animation Loop**: Cycles through the latest radar frames with temporal cross-dissolve and isotropic circular masking.
+
+### 3. 🗺️ Combined Tactical Airspace Radar (`SCREEN_TACTICAL_I`)
+Fuses real-time meteorological radar with live ADS-B flight tracking on a single screen:
+- **Fused Situational Awareness**: Displays precipitation radar reflectivity layers directly beneath live ADS-B aircraft markers.
+- **250 Aircraft Tracking**: Capable of tracking up to 250 simultaneous aircraft with distance-based dynamic priority sorting.
+- **Emergency Squawk Auto-Focus**: Automatically switches to Tactical view when transponder codes `7500` (hijack), `7600` (radio loss), or `7700` (emergency) are detected, centers the camera on the target, and draws pulsating red/white warning halos.
+- **Floating Zoom Controls**: Tap right flank zone to reveal translucent zoom buttons.
+
+### 4. 📟 Tactical Acoustic Sonar Screen (`SCREEN_SONAR_I`)
+Cold War tactical naval/air CRT phosphor sonar radar:
+- **25 FPS Phosphor Sweep**: Authentic phosphor green CRT radar sweep with analog persistence decay.
+- **Doppler Velocity Color Encoding**: Targets encoded by Doppler motion: **Closing** targets in cyan, **Opening** targets in amber, and **Cross-track** targets in phosphor green.
+- **Acoustic Contact Ping**: Distinctive acoustic sonar chime on target acquisition (`BEEP_SONAR_PING`).
+- **3 View Modes**:
+  1. *Classic PPI Sweep*: Full-screen 360° circular plan position indicator.
+  2. *Split View*: Top PPI sweep paired with bottom BTR waterfall spectrogram.
+  3. *Full-Height Waterfall*: Time-bearing acoustic history recording target tracks over time.
 
 ### 5. 📅 Weather Forecast Screen (`SCREEN_FORECAST_I`)
-Detailed multi-day meteorological forecast:
-- **Daily Trend**: Daily minimum and maximum temperatures, rain probability percentages, wind speed, and weather condition icons.
-- **Hourly Breakdown**: Graphical temperature curve and precipitation bar charts for the next 24 to 48 hours.
+Detailed multi-day meteorological forecast powered by Open-Meteo:
+- **Hourly Curves**: Smooth curves for temperature, wind speed, and precipitation probability over the next 24 to 48 hours.
+- **3-Day Outlook**: Daily minimum/maximum temperatures, weather condition icons, and precipitation totals.
+- **Air Quality & Health**: Real-time European AQI, PM2.5, PM10, and pollen forecasts (birch, grass, ragweed).
 
 ### 6. 📈 Financial Markets & Crypto Screen (`SCREEN_FINANCE_I`)
-Real-time financial market telemetry powered by Yahoo Finance v8:
-- **4 Configurable Tickers**: Supports European ETFs (e.g. Amundi MSCI World, Stoxx 600), US indices, commodities (Gold, Crude Oil), tech equities, crypto, and Forex.
-- **Interactive Sparkline**: Shows recent historical price curve for the active asset slot.
-- **Color-Coded Trends**: Real-time percentage changes with green/red gain/loss indicators and asset category badges.
-- **Touch Interaction**: Tap any ticker row to switch the active sparkline; double-tap screen to trigger immediate live price refresh.
+Real-time financial telemetry powered by Yahoo Finance v8:
+- **Up to 8 Configurable Tickers**: Supports European ETFs (e.g., Amundi MSCI World, Stoxx Europe 600), US indices (`^GSPC`, `^IXIC`), Commodities (Gold, Crude Oil), Crypto (`BTC-USD`, `ETH-USD`), and equities.
+- **Sparkline & Candlestick Charts**: Displays recent historical price curves and candlestick bars.
+- **Color-Coded Trends**: Real-time price changes, gain/loss indicators, and asset category badges.
+- **Touch Interaction**: Tap any ticker row to switch the active sparkline; double-tap to force an immediate live price refresh.
 
-### 7. 🛰️ ISS Orbit Tracker Screen (`SCREEN_ISS_I`)
-Space Situational Awareness (SSA) screen tracking the International Space Station:
-- **Day/Night World Map**: High-contrast 320×160 equirectangular projection centered within the circular display with real-time astronomical solar terminator shading.
-- **Ground Track Propagation**: Past trajectory (45-minute dashed track) and forward predicted ground track (92-minute orbit curve).
-- **Line-of-Sight Footprint**: Radio and visual horizon boundary ring (~2,200 km radius) surrounding the station's sub-satellite point.
-- **Orbital Telemetry HUD**: Live altitude (km), orbital velocity (thousands km/h), slant distance to observer (km), and elevation angle.
-- **Pass Prediction & Status**: `IN RANGE` / `OUT OF RANGE` status, solar illumination state (`Sunlit` / `In Eclipse`), observer azimuth bearing, countdown to next pass, and peak elevation angle.
+### 7. 🛰️ 3D Orbital Space Command ISS Tracker (`SCREEN_ISS_I`)
+Real-time Space Situational Awareness (SSA) tracking the International Space Station:
+- **3D Orthographic Spherical Earth**: Raymarched 3D globe projection with Rayleigh atmospheric limb scattering halo and real-time Day/Night solar terminator shading.
+- **Ground Track & Radio Footprint**: Past and predicted orbital ground tracks with ~2,200 km line-of-sight visual/radio communication footprint.
+- **Live Orbital Telemetry**: Altitude (km), orbital velocity (km/h), slant distance to observer, azimuth bearing, and elevation angle.
+- **Pass Prediction & Status**: `IN RANGE` / `OUT OF RANGE` status, solar illumination state (`Sunlit` / `In Eclipse`), countdown to next pass, and peak elevation.
+- **3 View Modes**: Toggle between **3D ISS Centered**, **3D Home Centered**, and **2D World Map**.
 - **Acoustic Warning**: Sonar ping alert (`BEEP_SONAR_PING`) when ISS enters visible line-of-sight range.
-- **Control Center Integration**: Direct toggle in pull-down menu for ISS Overhead Alert; double-tap screen to force immediate API sync.
 
 ### 8. ▶️ YouTube Channel Analytics Screen (`SCREEN_YOUTUBE_I`)
 Live social media metrics and channel performance powered by YouTube Data API v3:
 - **Hero Subscriber Counter**: Large, bold typography rendered using custom 32 px vector font (`FONT_HERO`) showing the exact current subscriber count.
-- **Total Views & Video Count**: Left bottom card displays cumulative channel view count in cyan with total uploaded video count badge.
-- **Latest Upload Telemetry**: Right bottom card displays latest published video statistics in gold, featuring a `NEW` badge, view count, and word-wrapped video title.
-- **Interactive On-Demand Refresh**: Tap anywhere on the screen to trigger an immediate live API update accompanied by an acoustic feedback tone (`BEEP_ACTION_SUCCESS`).
-- **Quota-Friendly Background Polling**: Updates every 3 minutes when actively displayed, or every 15 minutes when running in the background.
+- **Total Views & Video Count**: Cumulative channel view count in cyan with total uploaded video count badge.
+- **Latest Upload Telemetry**: Latest published video statistics in gold, featuring a `NEW` badge, view count, and word-wrapped video title.
+- **On-Demand Refresh**: Tap anywhere on screen to trigger an immediate live API update accompanied by an acoustic feedback tone.
 
-### 9. ℹ️ Info & Zero-Reset Multi-Scope Flight Statistics Screen (`SCREEN_INFO_I`)
+### 9. ℹ️ Daily Flight Statistics & Device Diagnostics Screen (`SCREEN_INFO_I`)
 Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM across **6 independent zoom scopes** (ALL, $\le 10\text{ km}$, $\le 25\text{ km}$, $\le 50\text{ km}$, $\le 100\text{ km}$, $\le 200\text{ km}$):
 - **On-The-Fly Scope Cycling**: Tap the traffic card header to cycle between detection scopes with zero data loss or reset.
-- **Unique Aircraft Today**: Total count of distinct airframes tracked within reception range since midnight.
-- **Top Speed Record**: Peak ground speed recorded today (in km/h or knots) with the responsible aircraft callsign.
-- **Maximum Distance**: Farthest aircraft contact recorded today (in km or NM) with callsign.
-- **Altitude Envelope**: Lowest and highest flight levels (FL min / max) recorded during the day.
-- **ADS-B Messages**: Total volume of valid transponder position and status packets processed.
-- **Automatic Reset**: All daily statistics automatically reset at 00:00 midnight or via the web interface button.
+- **Daily Records**: Unique aircraft today, peak speed record (with callsign), maximum distance record (with callsign), and altitude flight level span (FL min / max).
+- **ADS-B Messages**: Total volume of valid transponder packets processed.
+- **System Telemetry**: Internal SRAM, free PSRAM, heap fragmentation, uptime, and Wi-Fi RSSI.
+- **Automatic Midnight Reset**: Daily statistics reset at 00:00 midnight or via the web interface.
 
 ### 10. ⚙️ Settings & System Diagnostics Screen (`SCREEN_SETTINGS_I`)
-Device hardware configuration, system health, and preferences:
-- **System Telemetry**: Firmware version, internal heap and PSRAM free memory, uptime counter, and Wi-Fi signal strength (RSSI).
-- **Network Status**: Active SSID and assigned IP address.
-- **Display Adjustments**: Screen orientation (0°, 90°, 180°, 270°), brightness sliders, and radar bilinear smoothing toggle.
-- **Language Switcher**: Instant switching between English, Slovak, and Czech.
-
----
-
-## 🌙 Ultra Night Mode
-A dedicated sleep-safe display mode designed for bedroom placement:
-- Renders all screen content in **deep monochrome red** against a pure black background.
-- Hardware backlight dims to an ultra-low **0.5% duty cycle** via hardware PWM.
-- Completely eliminates blue-wavelength emissions, preserving rhodopsin (dark-adapted night vision) and preventing sleep disturbance.
-
----
-
-## ✈️ Aircraft Detail & Photo Modal
-
-Tapping on any aircraft on the **Planes** or **Tactical** radar brings up the aircraft inspection card:
-
-1. **Flight Info Card**:
-   - **Callsign & Registration**: e.g., `RYR1234` / `OM-ABC`.
-   - **Aircraft Type**: ICAO type code and full model name (e.g., `B738` – Boeing 737-800).
-   - **Airline / Operator**: Full commercial airline name or private operator.
-   - **Flight Telemetry**: Real-time altitude, ground speed, vertical climb/descent rate, squawk code, and heading.
-   - **Origin & Destination**: Departure and arrival airport codes (when route data is available).
-
-2. **Planespotting Photo Fetching**:
-   - The device makes an asynchronous background HTTPS request to the **Planespotters.net API**.
-   - Streams and decodes JPEG/PNG spotter photos of the exact airframe using high-speed PSRAM buffers.
-
-3. **Smart Auto-Close Timer**:
-   - Once the photo and details are fully loaded and rendered, an internal **10-second countdown timer** starts.
-   - After 10 seconds of no interaction, the modal closes automatically so your radar view is never permanently blocked.
-   - Touching the screen at any point instantly closes the modal immediately.
-
-### 9. ⚙️ Settings Screen (`SCREEN_SETTINGS_I`)
 Comprehensive on-device settings and telemetry hub:
-- **Interactive Backlight Slider**: Drag-to-adjust display brightness from 10% to 100%.
-- **Network Telemetry**: Real-time Wi-Fi status, connected SSID, signal strength (RSSI), local IP address, and mDNS hostname.
-- **Top Bearing Orientation**: Radar compass orientation adjustment (`TOP: N`, `S`, `E`, `W`, etc.) with real-time compass needle preview.
+- **Backlight Slider**: Drag-to-adjust display brightness from 10% to 100%.
+- **Network Telemetry**: Real-time Wi-Fi status, connected SSID, signal strength (RSSI), local IP address, and mDNS hostname (`http://meteoplaneradar.local`).
+- **Map Provider Selection**: Switch between Vector European borders (`EuBorder`), Esri World Dark Gray Canvas, and OpenStreetMap Standard.
+- **Target Style Selector**: Toggle between Glass Cockpit vector chevrons and aircraft silhouettes.
 - **System Action Buttons**: Metric/Imperial units toggle, radar bilinear smoothing toggle, Language selector (EN / SK / CZ), and Wi-Fi network reset.
-- **Firmware & OTA Status**: Displays current version (`v1.9.1`), check for updates button, and device uptime.
+- **Firmware & OTA Status**: Displays current version (`v3.0.0`), check for updates button, and device uptime.
 
 ---
 
 ## ⚡ Quick Control Center (Top Drawer)
 
-Swiping or pulling down from the top bezel opens the translucent **Quick Control Center** drawer from any active screen:
-- **Brightness quick slider**: Instant backlight adjustment.
-- **Night Mode toggle**: Fast switch to Ultra Night Mode.
-- **Acoustic Mute / Buzzer toggle**: Enable/disable audio alerts.
-- **ISS Overhead Alert toggle**: Toggle satellite pass chimes.
-- **Direct Screen Shortcuts**: Fast jump directly to any configured screen without cycling.
+Pulling down from the top edge of the bezel opens the translucent **Quick Control Center** drawer from any active screen:
+- **Brightness Slider**: Fast direct backlight adjustment.
+- **Night Mode Toggle**: Instant switch to Ultra Night Mode.
+- **Audio / Buzzer Master Toggle**: Enable or silence all acoustic alerts.
+- **Flight Trails Toggle**: Turn forward velocity vectors and history trails on/off.
+- **Target Style Toggle**: Switch between vector chevrons and aircraft silhouettes.
+- **Map Provider Toggle**: Cycle between Vector EuBorder, Esri Dark Canvas, and OSM.
+- **Sonar Ping Toggle**: Enable or disable acoustic sonar ping on target contact.
+- **DigiCat Launcher**: Quick button to open the virtual pet companion drawer.
 
 ---
 
-## 🐾 Interactive Pet Companion Drawer & DigiCat
+## 🔍 Floating Translucent Zoom Controls
 
-Swiping up from the bottom edge of the display (or tapping the paw icon in the Quick Control Center) opens the full-screen **Interactive Pet Companion Drawer** from any screen.
+To prevent accidental zooming while performing horizontal swipe gestures:
+- Tapping the **right flank zone** ($X \ge 370$, $Y = 130..350$) on any radar screen (**Planes**, **Meteoradar**, **Tactical**, **Sonar**) reveals circular glass `+` and `-` buttons.
+- Tapping `+` zooms in (e.g. 200 km → 100 km → 50 km → 25 km → 14 km).
+- Tapping `-` zooms out.
+- The controls automatically fade and hide after **3.5 seconds** of inactivity.
 
-### Selectable Characters
-You can switch characters anytime by tapping the top character pill or via the Web Configuration panel:
-1. 🤖 **Cyber Eyes**: Futuristic radar AI with neon heart pupils on affection, scanning HUD, and dual-core telemetry.
-2. 🐱 **Aero Cat**: Classic aviator tabby cat wearing leather pilot goggles, animated swaying tail, and forehead tabby "M".
-3. 🐶 **Radar Shiba**: Loyal canine radar assistant with floppy ears and rotating antenna cap.
-4. 🐱 **DigiCat**: Authentic recreation of the beloved open-source virtual cat from [aquascape123/digicat](https://github.com/aquascape123/digicat) (MIT License):
-   - Vibrant orange tabby coat (`0xFD20`) with dark warm stripes (`0x9260`).
-   - Classic forehead "M" marking, cheek stripes, white bib, and soft pink nose (`0xFBEF`).
-   - Expressive emerald green eyes (`0x07E0`) with vertical pupils tracking aircraft bearing in real-time.
-   - Paws with pink paw pads and animated swaying tail.
-   - Curled-up sleeping ball pose with floating *"Z z z"* letters in night mode.
+---
 
-### Virtual Pet Mechanics & Interaction
-- **HUD Stat Badges**: Live tracking of **Happiness (0–100%)**, **Hunger (0–100%)**, and **XP (flights tracked)**.
-- **Affection & Petting**: Tap the pet to trigger instant zero-latency affection dialogue, happy bounce animation, blushing cheeks, and audio chirp.
-- **Treat Feeding**: Double-tap the pet (or tap the snack feeder) to toss golden fish crackers (`0xFDC0`), restoring hunger and boosting happiness.
-- **Aviation Rank Progression**: Spotting overhead aircraft grants XP, leveling up your pet's aviation rank (*Kitten Cadet / Flight Cadet* → *Radar Navigator* → *Airspace Ace*).
-- **Gemini Live AI Thoughts**: When a Google Gemini Flash API key is provided, the pet generates real-time contextual thoughts reacting to passing flights, current weather, and petting. Dynamic model discovery automatically handles fallback across Gemini Flash endpoints (`gemini-2.5-flash`, `gemini-3-flash-preview`).
+## 🐾 DigiCat Virtual Pet Flight Co-Pilot (Bottom Drawer)
+
+Swiping up from the bottom edge of the display (or tapping the paw icon in the Quick Control Center) opens the full-screen **DigiCat Companion Drawer**:
+
+- **Dedicated Virtual Companion**: DigiCat is the dedicated virtual companion of ESP-MeteoPlaneRadar, featuring **247 frames across 38 animation sequences** rendered from professional 64×64 RGBA ginger cat sprites at **3× integer scale (192×192 px)**.
+- **Top Gun Aero-Cat Flight Deck Co-Pilot**:
+  - Gold aviator sunglasses and mini animated radar scope.
+  - Real-time 6-axis IMU attitude telemetry (**PITCH**, **ROLL**, **GYRO HEADING**) responding to physical device tilt.
+- **Live Aircraft Tracking & Paw Swats**:
+  - Overflying aircraft trigger custom jet contrails and strobe beacons across the sky band.
+  - DigiCat sprints along the runway deck, tracking the jet and performing animated paw swats (3 variants) and leaping pounces.
+  - The jet performs evasive altitude hops with claw sparks and avionics audio chirps.
+- **Rich Idle Personality & Sleep Behavior**:
+  - 9 idle sub-animations (tail-wag sit, lick paw sitting/lying, meows, scratch ears, yawn).
+  - 5 randomised sleep poses locked for the night.
+  - 2-minute night wake window with gradual yawns, stretches, and loaf sleep wind-down.
+- **Weather-Adaptive Runway & Accessories**:
+  - Real-time weather accessories: handheld umbrella and parasol shelter in rain, cozy knit winter scarf in snow/cold ($\le 2^\circ\text{C}$).
+  - Runway deck responds to weather: dry slate asphalt, reflective wet surface with raindrop ripples, or snow dusting.
+- **Pet Mechanics**:
+  - HUD stat badges for **Happiness (0–100%)**, **Hunger (0–100%)**, and **XP**.
+  - Affection petting via touch/drag and snack treat feeding (golden fish crackers).
+  - Aviation rank progression: *Kitten Cadet* → *Radar Navigator* → *Airspace Ace*.
+- **Google Gemini Live AI**: Connect an optional Gemini Flash API key for dynamic live AI air traffic commentary and witty reactions in English, Slovak, or Czech (with 100% offline fallback).
+
+---
+
+## 🌙 Ultra Night Mode
+
+A dedicated sleep-safe display mode designed for bedside placement:
+- Renders all screen content in **deep monochrome red** against a pure black background.
+- Hardware backlight dims to an ultra-low **0.5% duty cycle** via hardware PWM.
+- Completely eliminates blue-wavelength emissions, preserving rhodopsin (dark-adapted night vision) and preventing sleep disturbance.
+- Optionally configure `nightClockOnly` to lock the display exclusively to the Clock face during sleep hours.
