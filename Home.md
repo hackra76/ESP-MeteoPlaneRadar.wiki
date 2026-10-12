@@ -6,7 +6,7 @@ Powered by a double-buffered **LVGL 9.1 rendering pipeline** running in 8 MB Oct
 
 ---
 
-## 🚀 Key Highlights (v3.0.0)
+## 🚀 Key Highlights (v3.1.0)
 
 | Feature | Description |
 | :--- | :--- |
@@ -14,7 +14,7 @@ Powered by a double-buffered **LVGL 9.1 rendering pipeline** running in 8 MB Oct
 | **Luxury Astronomical Chronograph** | Handcrafted Swiss watchface featuring a 24-hour solar twilight perimeter arc with orbiting Sun glyph and golden hour bands, photorealistic 3D raymarched lunar sphere with embedded NASA LROC albedo texture, outdoor temperature trend sparkline subdial, and an orbiting 30 FPS electric-blue seconds bead with Gaussian bloom arc. |
 | **Glass Cockpit ADS-B Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with 360° aviation compass rose bezel, forward 1-minute velocity vector leader lines, selectable target styles (aerodynamic vector chevrons vs. silhouettes), floating stacked avionics callouts, and metric/aviation unit scaling. |
 | **Aero Glass Flight Deck HUD** | Tap any aircraft on screen for full telemetry card and live airframe photo from Planespotters.net; tap the photo for an aspect-fit, edge-to-edge Aero Glass HUD with zero truncation and live avionics overlay. |
-| **Multi-Provider Map Underlays** | Seamlessly toggle between offline high-speed vector European borders & cities (`EuBorder`) and online raster map tiles (Esri World Dark Gray Canvas, OpenStreetMap Standard). |
+| **Multi-Provider Map Underlays** | Seamlessly toggle between offline high-speed Natural Earth global vector borders & cities (`EuBorder`) and online raster map tiles (Esri World Dark Gray Canvas, OpenStreetMap Standard). |
 | **Tactical Sonar Screen** | Cold War tactical phosphor green CRT radar sweep (25 FPS) with analog phosphor persistence decay, Doppler velocity color encoding (Closing cyan, Opening amber, Cross-track green), acoustic contact ping, and 3 view modes (Classic PPI sweep, Split view with BTR waterfall spectrogram, Full-height Waterfall). |
 | **Combined Tactical Radar** | Real-time precipitation radar composite fused with live ADS-B flight telemetry on a single tactical screen with glass cockpit avionics. |
 | **Precipitation Nowcasting (TREC)** | 2D spatial cross-correlation vector analysis tracks precipitation cells between radar frames, alerting strictly when precipitation is moving towards your location ($v_{radial} > 0$, miss distance $d_\perp \le 6\text{ km}$, $\text{ETA} \le 35\text{ min}$). |
@@ -26,7 +26,7 @@ Powered by a double-buffered **LVGL 9.1 rendering pipeline** running in 8 MB Oct
 | **Daily Flight Traffic Statistics** | Dedicated display screen tracking 24-hour airspace records in PSRAM across 6 detection scopes: unique aircraft count, peak speed, maximum distance, altitude envelope, and total ADS-B messages. |
 | **Overhead Aircraft Alert** | Cylindrical proximity detection for aircraft flying directly overhead (customizable 1–50 km radius) with Clock face badges and acoustic chimes. |
 | **Active Buzzer System** | Onboard acoustic alerts for emergency squawks (`7500`/`7600`/`7700`), watched flights, overhead passes, approaching storms, sonar sweeps, hourly chimes, and touch clicks with automatic night-time mute. |
-| **Ultra Night Mode** | Deep-red sleep monochrome mode running at ultra-low backlight brightness (0.5%) to preserve dark-adapted vision and eliminate room glow. |
+| **Astronomical Solar Day/Night & Ultra Night** | Real-time NOAA solar sunrise/sunset calculation with dynamic day/night brightness transitions, deep-red sleep monochrome mode (2% backlight), 15-second touch/IMU wake triggers, and night clock auto-lock. |
 | **Quick Control Center** | Top pull-down panel with direct toggles for brightness, night mode, buzzer, flight trails, target blip styles, map underlays, sonar ping, and DigiCat launcher. |
 | **Floating Translucent Zoom Controls** | Circular glass `+` and `-` buttons that appear on right-edge touch on radar screens and auto-hide after 3.5s, eliminating accidental zoom during swipes. |
 | **Remote Screen Capture** | One-click uncompressed 24-bit BMP screenshot capture directly from the display framebuffer over the web interface. |

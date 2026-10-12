@@ -42,7 +42,7 @@ A polar 360° radar view centered on your exact geographic location:
 - **Forward Velocity Vectors**: 1-minute forward ground track leader lines with speed indicator pip showing future position.
 - **Stacked Avionics Callouts**: Uncluttered 3-line floating data tags (Callsign or ORIG>DEST, Altitude & vertical rate trend, Ground speed & route) with metric/aviation unit scaling.
 - **Special Flight Detection**: Glowing target rings and top alert banners for Rescue flights (green), VIP/Government (gold), Heavy jets (cyan), and Military aircraft (red).
-- **Multi-Provider Map Underlays**: Toggle between high-speed vector European borders & cities (`EuBorder`) and online raster map tiles (Esri World Dark Gray Canvas, OpenStreetMap Standard).
+- **Multi-Provider Map Underlays**: Toggle between high-speed vector Natural Earth global borders & cities (`EuBorder`) and online raster map tiles (Esri World Dark Gray Canvas, OpenStreetMap Standard).
 
 ### 1b. ✈️ Aircraft Detail Card & Aero Glass HUD
 Tapping any aircraft target on Planes, Tactical, or Sonar opens the flight inspection interface:
@@ -58,7 +58,7 @@ Tapping any aircraft target on Planes, Tactical, or Sonar opens the flight inspe
 ### 2. 🌧️ Meteoradar / Weather Screen (`SCREEN_METEO_I`)
 Real-time high-resolution precipitation radar composite:
 - **Dynamic Provider Badges**: Tap the center badge to switch between **SHMÚ** (Slovakia), **RainViewer** (Global composite), and **ČHMÚ** (Czech Republic).
-- **Zero-Fragmentation Row Downsampling**: Memory-safe streaming pipeline capping PSRAM tile buffer to 307 KB per frame, preventing memory fragmentation during wide radar loops.
+- **Rock-Solid Zoom & PSRAM Memory Pipeline**: Smooth range switching (25 km to 200 km) with zero memory fragmentation and asynchronous frame buffers preventing tearing and display crashes.
 - **Nowcasting Motion Vector Arrow**: When storm cells are detected, an animated vector arrow displays storm motion speed and direction.
 - **Approaching Storm Banner**: Displays speed, bearing, and estimated time of arrival (ETA $\le 35\text{ min}$, miss distance $d_\perp \le 6\text{ km}$).
 - **Reflectivity Legend**: Bottom-screen scale showing precipitation intensity in **dBZ** (from light drizzle in cyan to severe storm/hail in magenta/white).

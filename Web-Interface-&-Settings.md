@@ -52,12 +52,12 @@ http://meteoplaneradar.local
   - `7`: ISS Orbit Tracker (3D Space Command)
   - `8`: YouTube Channel Analytics
   - `9`: Info & Daily Airspace Statistics
-  - `10`: Settings & Diagnostics
-- **Backlight Brightness**: Set daytime display brightness (10% to 100%).
-- **Night Mode & Ultra Night**:
-  - **Night Dimming**: Automatically dim the screen between specified hours (e.g., 23:00 to 06:00).
-  - **Ultra Night Mode**: Deep-red sleep monochrome rendering at 0.5% brightness.
-  - **Night Clock Only**: When enabled, the display remains exclusively locked to the Clock face during sleep hours.
+- **Backlight Brightness**: Set daytime display brightness (10% to 100%) and nighttime brightness (5% to 100%).
+- **Astronomical Solar Day/Night Mode**:
+  - **Automatic Solar Switching**: Automatically transitions between Day and Night brightness according to real-time sun position (NOAA astronomical equation based on station latitude and longitude). Operates completely offline.
+  - **Offset Control**: Fine-tune solar sunrise/sunset transition time by ±120 minutes.
+  - **Ultra Night Mode**: Deep-red sleep monochrome rendering at minimum brightness (2%) with temporary 15-second wake on screen touch or IMU double-tap.
+  - **Night Clock Only**: When enabled, the display remains exclusively locked to the Clock face during nighttime hours.
 
 ### 5. 📈 Markets & Crypto Configuration
 - **Up to 8 Custom Asset Slots**: Define up to 8 custom tickers with real-time price parsing from Yahoo Finance v8.
