@@ -20,6 +20,8 @@
 | **Tap Aircraft Target** | Open the interactive **Aircraft Detail & Planespotting Photo card**. |
 | **Tap Aircraft Photo** | Expand to full-screen **Aero Glass Flight Deck HUD** (aspect-fit, zero truncation, live avionics telemetry overlay). |
 | **Tap Anywhere Outside Modal / HUD** | Immediately dismiss photo card or HUD and return to radar view. |
+| **Tap Disaster Alert Banner** | Immediately dismisses active emergency earthquake / tsunami HUD banner and mutes siren. |
+| **Double-Tap Board (Ultra Night)** | Temporarily restores display brightness for 15 seconds via QMI8658 IMU. |
 
 ---
 

@@ -6,10 +6,11 @@ Powered by a double-buffered **LVGL 9.1 rendering pipeline** running in 8 MB Oct
 
 ---
 
-## 🚀 Key Highlights (v3.1.0)
+## 🚀 Key Highlights (v3.2.0)
 
 | Feature | Description |
 | :--- | :--- |
+| **Disaster Warning System** | Real-time global seismic and tsunami threat monitoring via USGS GeoJSON feeds (ll_hour, significant_week), onboard QMI8658 hardware seismometer (physical ground vibration detection), geofenced alert perimeter filtering (100–5000 km), circular HUD emergency overlay, and acoustic siren. |
 | **LVGL 9 Double-Buffered Engine** | Hardware-accelerated UI pipeline running dual 480×480 framebuffers in PSRAM with DMA transfers, achieving smooth 30+ FPS animations, zero flicker, and native anti-aliasing. |
 | **Luxury Astronomical Chronograph** | Handcrafted Swiss watchface featuring a 24-hour solar twilight perimeter arc with orbiting Sun glyph and golden hour bands, photorealistic 3D raymarched lunar sphere with embedded NASA LROC albedo texture, outdoor temperature trend sparkline subdial, and an orbiting 30 FPS electric-blue seconds bead with Gaussian bloom arc. |
 | **Glass Cockpit ADS-B Radar** | Real-time live aircraft tracking up to **250 simultaneous targets** with 360° aviation compass rose bezel, forward 1-minute velocity vector leader lines, selectable target styles (aerodynamic vector chevrons vs. silhouettes), floating stacked avionics callouts, and metric/aviation unit scaling. |
@@ -47,6 +48,7 @@ Use the sidebar navigation or explore the following sections:
 ### 📱 Features & Operation
 * **[Screens & Navigation](Screens-&-Navigation)** – Complete guide to the 11 operational screens, touch gestures, Quick Control Center, and zoom controls.
 * **[Virtual Pet (DigiCat)](Virtual-Pet-DigiCat)** – Comprehensive guide to DigiCat v3.0.0, Aero-Cat co-pilot mode, IMU attitude telemetry, animations, weather reactivity, and Gemini AI.
+* **[Disaster Warning System](Disaster-Warning-System)** – Real-time USGS earthquake feeds, hardware seismometer, geofenced range perimeters, and emergency HUD.
 * **[Aircraft Radar (ADS-B)](Aircraft-Radar-\(ADS-B\))** – In-depth explanation of ADS-B data parsing, capacity management, proximity retention, glass cockpit styling, and altitude scales.
 * **[Weather Radar Providers](Weather-Radar-Providers)** – Technical details on SHMÚ, RainViewer, and ČHMÚ radar layers, color dBZ scales, TREC nowcasting, and automatic fallback.
 * **[Web Interface & Settings](Web-Interface-&-Settings)** – Complete guide to the integrated Web GUI, parameters, and REST API endpoints.

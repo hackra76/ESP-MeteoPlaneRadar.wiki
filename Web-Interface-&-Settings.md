@@ -76,24 +76,30 @@ http://meteoplaneradar.local
 - **Overhead Acoustic Alert Switch**: Toggle sonar ping alert when ISS passes into visible range.
 - **Live Display Trigger**: Instantly switch the active physical screen to the ISS screen.
 
-### 8. 🔊 Acoustic Alerts & Buzzer
+### 8. 🌋 Disaster Warning & Earthquake Settings
+- **Minimum Magnitude Threshold**: Select minimum triggering magnitude (e.g. M 4.0+, 5.0+, 6.0+) to suppress minor tremors.
+- **Geofenced Range Perimeter**: Restrict alerts to a chosen geographic radius (Worldwide, 100 km, 250 km, 500 km, 1000 km, 2500 km, 5000 km) to prevent alerts for irrelevant distant seismic events.
+- **Hardware Onboard Seismometer**: Enable or disable local physical ground tremor detection via the onboard QMI8658 6-axis IMU accelerometer.
+- **Adaptive Test Alert Button**: Instantly trigger a simulated emergency alert with acoustic siren and HUD banner on the device. Automatically scales simulated event distance to match your configured perimeter.
+
+### 9. 🔊 Acoustic Alerts & Buzzer
 - **Master Switch**: Enable or disable onboard active buzzer globally.
 - **Alert Types**: Individual switches for Emergency squawks (`7500`/`7600`/`7700`), Watchlist flight entry, Overhead aircraft, ISS pass alert, Approaching precipitation alerts, Sonar ping on target contact, Hourly chime, and Touch clicks.
 - **Night Mute**: Automatically silences all buzzer sounds during configured night hours.
 - **Test Buttons**: Audition standard alert beep or tactical sonar ping directly from the web interface.
 
-### 9. 📸 Screen Capture & Virtual Mirror
+### 10. 📸 Screen Capture & Virtual Mirror
 - **Instant Live Snapshot**: Reads the active physical framebuffer directly from the ST7701 display controller.
 - **One-Click BMP Download**: Converts RGB565 memory into a standardized, uncompressed 24-bit BMP image (`screenshot.bmp`) without restarting or interrupting operation.
 - **Virtual Device Mirror**: Interactive on-screen mirror of the physical round display with mouse touch emulation and remote button controls.
 
-### 10. 🐾 DigiCat Companion & Gemini Live Configuration
+### 11. 🐾 DigiCat Companion & Gemini Live Configuration
 - **Dedicated Companion**: DigiCat is the dedicated virtual companion and tactical airfield co-pilot, featuring 247 frames across 38 animation sequences and Aero-Cat co-pilot mode.
 - **Google Gemini API Key**: Enter your free Google AI Studio Gemini API key to enable dynamic, context-aware AI thoughts reacting to live airspace and weather.
 - **Dynamic Flash Discovery**: Automatic model discovery and fallback across Google Gemini Flash API endpoints (`gemini-2.5-flash`, `gemini-3-flash-preview`).
 - **Remote Display Trigger**: Pull up or dismiss the DigiCat Drawer on the physical screen remotely (`POST /api/pet/toggle`).
 
-### 11. 🔄 System, Wi-Fi & OTA Firmware Update
+### 12. 🔄 System, Wi-Fi & OTA Firmware Update
 - **Wi-Fi Manager**: Scan for nearby Wi-Fi networks and modify credentials without opening SoftAP mode.
 - **Live Serial Monitor**: 64 KB PSRAM ring buffer streaming live firmware serial logs directly in your browser.
 - **Firmware Update (GitHub OTA)**: Check for new GitHub releases and flash automatically over Wi-Fi, or upload custom binaries manually.
