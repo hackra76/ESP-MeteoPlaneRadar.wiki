@@ -63,6 +63,7 @@ This document addresses common questions, troubleshooting steps, and diagnostic 
 ### 7. SSL / HTTPS Connection Errors (`(-32512) Memory allocation failed`)
 * **Cause**: TLS handshakes in `mbedTLS` require 45–50 KB of contiguous internal SRAM (`MALLOC_CAP_INTERNAL`).
 * **Solution**: Keep DMA bounce buffers balanced at 30 lines ($30 \times 480\text{ px}$) to leave 95+ KB free internal SRAM for network cryptography.
+* **`low memory (free ... B, max block ... B, need 2x17200 B + 12000 B), fetch deferred` in the serial log**: fixed in **v3.2.1**. LVGL 9 ignores the v8-style `LV_MEM_CUSTOM_*` macros, so its 64 kB builtin pool sat in internal DRAM and starved mbedTLS. `lv_conf.h` now allocates the pool from PSRAM via `LV_MEM_POOL_ALLOC` (256 kB). If you still see it, update to v3.2.1 or newer.
 
 ---
 

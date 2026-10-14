@@ -6,10 +6,11 @@ Powered by a double-buffered **LVGL 9.1 rendering pipeline** running in 8 MB Oct
 
 ---
 
-## 🚀 Key Highlights (v3.2.0)
+## 🚀 Key Highlights (v3.2.1)
 
 | Feature | Description |
 | :--- | :--- |
+| **Memory Stability (v3.2.1)** | LVGL 9 memory pool moved from internal RAM to PSRAM (256 kB), freeing ~64 kB of internal RAM for mbedTLS so ADS-B, ISS, SHMU and disaster feeds are no longer deferred with `low memory` warnings. |
 | **Disaster Warning System** | Real-time global seismic and tsunami threat monitoring via USGS GeoJSON feeds (ll_hour, significant_week), onboard QMI8658 hardware seismometer (physical ground vibration detection), geofenced alert perimeter filtering (100–5000 km), circular HUD emergency overlay, and acoustic siren. |
 | **LVGL 9 Double-Buffered Engine** | Hardware-accelerated UI pipeline running dual 480×480 framebuffers in PSRAM with DMA transfers, achieving smooth 30+ FPS animations, zero flicker, and native anti-aliasing. |
 | **Luxury Astronomical Chronograph** | Handcrafted Swiss watchface featuring a 24-hour solar twilight perimeter arc with orbiting Sun glyph and golden hour bands, photorealistic 3D raymarched lunar sphere with embedded NASA LROC albedo texture, outdoor temperature trend sparkline subdial, and an orbiting 30 FPS electric-blue seconds bead with Gaussian bloom arc. |

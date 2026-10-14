@@ -1,6 +1,6 @@
 # Disaster Warning & Earthquake Monitoring System
 
-**ESP-MeteoPlaneRadar v3.2.0** features a built-in Early Warning & Disaster Alert System combining worldwide seismic feeds with an on-device hardware seismometer.
+**ESP-MeteoPlaneRadar v3.2.1** features a built-in Early Warning & Disaster Alert System combining worldwide seismic feeds with an on-device hardware seismometer.
 
 ---
 
