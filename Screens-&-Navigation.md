@@ -1,6 +1,6 @@
 # Screens & Touch Navigation
 
-**ESP-MeteoPlaneRadar** provides a fluid, touch-optimized user interface designed specifically for the round 480×480 screen. Powered by the double-buffered **LVGL 9.1 rendering pipeline**, the firmware features eleven main operational screens, quick control overlays, auto-hiding zoom controls, and an interactive virtual companion drawer.
+**ESP-MeteoPlaneRadar** provides a fluid, touch-optimized user interface designed specifically for the round 480×480 screen. Powered by the double-buffered **LVGL 9.1 rendering pipeline**, the firmware features twelve main operational screens, quick control overlays, auto-hiding zoom controls, and an interactive virtual companion drawer.
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Gesture / Zone | Action |
 | :--- | :--- |
-| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Sonar` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `YouTube` ↔ `Info` ↔ `Settings`). |
+| **Swipe Left / Right** | Switch sequentially between enabled screens (`Clock` ↔ `Planes` ↔ `Meteoradar` ↔ `Tactical` ↔ `Sonar` ↔ `Forecast` ↔ `Markets` ↔ `ISS` ↔ `YouTube` ↔ `Klipper` ↔ `Info` ↔ `Settings`). |
 | **Pull Down from Top Edge** | Open the on-screen **Quick Control Center** drawer (brightness slider, night mode, buzzer, flight trails, target blip styles, map underlays, sonar ping, DigiCat launcher). |
 | **Swipe Up from Bottom Edge** | Open the full-screen **DigiCat Virtual Pet Companion Drawer** (Aero-Cat flight deck co-pilot). |
 | **Within DigiCat Drawer** | **Tap Pet:** Affection / petting (instant happy dialogue, blush, bounce, audio chirp).<br>**Double-Tap / Feed Button:** Feed golden fish cracker treat (restores hunger & happiness).<br>**Swipe Down / Tap Header:** Closes the drawer. |
@@ -20,6 +20,7 @@
 | **Tap Aircraft Target** | Open the interactive **Aircraft Detail & Planespotting Photo card**. |
 | **Tap Aircraft Photo** | Expand to full-screen **Aero Glass Flight Deck HUD** (aspect-fit, zero truncation, live avionics telemetry overlay). |
 | **Tap Anywhere Outside Modal / HUD** | Immediately dismiss photo card or HUD and return to radar view. |
+| **Tap Screen (Klipper)** | Instantly queries Moonraker for updated printer telemetry over Wi-Fi. |
 | **Tap Disaster Alert Banner** | Immediately dismisses active emergency earthquake / tsunami HUD banner and mutes siren. |
 | **Double-Tap Board (Ultra Night)** | Temporarily restores display brightness for 15 seconds via QMI8658 IMU. |
 
@@ -112,7 +113,25 @@ Live social media metrics and channel performance powered by YouTube Data API v3
 - **Latest Upload Telemetry**: Latest published video statistics in gold, featuring a `NEW` badge, view count, and word-wrapped video title.
 - **On-Demand Refresh**: Tap anywhere on screen to trigger an immediate live API update accompanied by an acoustic feedback tone.
 
-### 9. ℹ️ Daily Flight Statistics & Device Diagnostics Screen (`SCREEN_INFO_I`)
+### 9. 🖨️ Klipper & Moonraker 3D Printer Telemetry Screen (`SCREEN_KLIPPER_I`)
+Live, circular 3D printer telemetry HUD querying the Moonraker REST API over local Wi-Fi:
+- **Custom Hardware Vector Micro-Icons**:
+  - *Isometric 3D Shaded Calibration Cube*: Shaded faces with cyan neon wireframe edges for printing progress.
+  - *Extruder Hotend Nozzle*: Angular brass nozzle with horizontal heater block.
+  - *Heated Bed Plate*: Isometric build surface with rising thermal wave curves.
+  - *Homing Crosshair*: Aviation-style bullseye reticle with 4 cardinal hash ticks.
+  - *Bed Mesh Grid*: 3D tilted calibration mesh grid.
+  - *G-Code Document*: File sheet with folded corner and simulated G-code lines.
+- **Dynamic State Badge & Status LED**: Color-coded illuminated indicator tracking 16 printer states (`STANDBY`, `HOMING`, `PROBING / MESH`, `HEATING`, `HEAT SOAKING`, `PRINTING`, `PAUSED`, `FILAMENT RUNOUT`, `PURGING / CLEAN`, `COOLING DOWN`, `COMPLETED`, `CANCELLED`, `ERROR`, `MCU SHUTDOWN`, `STARTING UP`, `DISCONNECTED`).
+- **Intelligent Macro Lifecycle Gating**: Binds transient status messages (like leveling or bed mesh) to Moonraker's `idle_timeout` and active motion velocity, preventing HUD from getting stuck when Klipper macros leave residual LCD status messages.
+- **Glassmorphism Thermal Cards**: Side-by-side cards for Extruder Nozzle and Heated Bed with real-time temperature, target pills (`OFF` / `TGT XX°C`), and heating/cooling state styling.
+- **Toolhead & Motion Telemetry**:
+  - Axis homing status chips (X / Y / Z) highlighted when axes are homed.
+  - Real-time Z-axis elevation display with mm precision.
+  - Volumetric extrusion flow rate ($mm^3/s$) or cumulative filament consumption.
+- **Interactive Refresh**: Tap anywhere on the screen to trigger an immediate live status fetch.
+
+### 10. ℹ️ Daily Flight Statistics & Device Diagnostics Screen (`SCREEN_INFO_I`)
 Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM across **6 independent zoom scopes** (ALL, $\le 10\text{ km}$, $\le 25\text{ km}$, $\le 50\text{ km}$, $\le 100\text{ km}$, $\le 200\text{ km}$):
 - **On-The-Fly Scope Cycling**: Tap the traffic card header to cycle between detection scopes with zero data loss or reset.
 - **Daily Records**: Unique aircraft today, peak speed record (with callsign), maximum distance record (with callsign), and altitude flight level span (FL min / max).
@@ -120,14 +139,14 @@ Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM acr
 - **System Telemetry**: Internal SRAM, free PSRAM, heap fragmentation, uptime, and Wi-Fi RSSI.
 - **Automatic Midnight Reset**: Daily statistics reset at 00:00 midnight or via the web interface.
 
-### 10. ⚙️ Settings & System Diagnostics Screen (`SCREEN_SETTINGS_I`)
+### 11. ⚙️ Settings & System Diagnostics Screen (`SCREEN_SETTINGS_I`)
 Comprehensive on-device settings and telemetry hub:
 - **Backlight Slider**: Drag-to-adjust display brightness from 10% to 100%.
 - **Network Telemetry**: Real-time Wi-Fi status, connected SSID, signal strength (RSSI), local IP address, and mDNS hostname (`http://meteoplaneradar.local`).
 - **Map Provider Selection**: Switch between Vector European borders (`EuBorder`), Esri World Dark Gray Canvas, and OpenStreetMap Standard.
 - **Target Style Selector**: Toggle between Glass Cockpit vector chevrons and aircraft silhouettes.
 - **System Action Buttons**: Metric/Imperial units toggle, radar bilinear smoothing toggle, Language selector (EN / SK / CZ), and Wi-Fi network reset.
-- **Firmware & OTA Status**: Displays current version (`v3.0.0`), check for updates button, and device uptime.
+- **Firmware & OTA Status**: Displays current version (`v3.3.0`), check for updates button, and device uptime.
 
 ---
 

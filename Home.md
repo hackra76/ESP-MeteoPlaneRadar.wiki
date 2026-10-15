@@ -6,10 +6,11 @@ Powered by a double-buffered **LVGL 9.1 rendering pipeline** running in 8 MB Oct
 
 ---
 
-## 🚀 Key Highlights (v3.2.1)
+## 🚀 Key Highlights (v3.3.0)
 
 | Feature | Description |
 | :--- | :--- |
+| **Klipper & Moonraker 3D Printer HUD (v3.3.0)** | Live circular 3D printer telemetry screen inspired by KNOMI and modern cyberpunk HUDs, polling Moonraker over local Wi-Fi. Features hardware-drawn vector micro-icons (isometric 3D shaded calibration cube, hotend nozzle with heater block, heated bed plate with rising heat waves, homing crosshairs, bed mesh grid, G-code document), dynamic state detection across 16 operational states (`STANDBY`, `HOMING`, `PROBING / MESH`, `HEATING`, `HEAT SOAKING`, `PRINTING`, `PAUSED`, `FILAMENT RUNOUT`, `PURGING / CLEAN`, `COOLING DOWN`, `COMPLETED`, `CANCELLED`, `ERROR`, `MCU SHUTDOWN`, `STARTING UP`, `DISCONNECTED`), intelligent macro lifecycle gating with `idle_timeout` and `live_velocity`, dual glassmorphism thermal cards, and full web management. |
 | **Memory Stability (v3.2.1)** | LVGL 9 memory pool moved from internal RAM to PSRAM (256 kB), freeing ~64 kB of internal RAM for mbedTLS so ADS-B, ISS, SHMU and disaster feeds are no longer deferred with `low memory` warnings. |
 | **Disaster Warning System** | Real-time global seismic and tsunami threat monitoring via USGS GeoJSON feeds (ll_hour, significant_week), onboard QMI8658 hardware seismometer (physical ground vibration detection), geofenced alert perimeter filtering (100–5000 km), circular HUD emergency overlay, and acoustic siren. |
 | **LVGL 9 Double-Buffered Engine** | Hardware-accelerated UI pipeline running dual 480×480 framebuffers in PSRAM with DMA transfers, achieving smooth 30+ FPS animations, zero flicker, and native anti-aliasing. |
@@ -47,7 +48,7 @@ Use the sidebar navigation or explore the following sections:
 * **[Initial Setup & Wi-Fi](Initial-Setup-&-WiFi)** – Captive portal Wi-Fi configuration, mDNS network discovery, and connection verification.
 
 ### 📱 Features & Operation
-* **[Screens & Navigation](Screens-&-Navigation)** – Complete guide to the 11 operational screens, touch gestures, Quick Control Center, and zoom controls.
+* **[Screens & Navigation](Screens-&-Navigation)** – Complete guide to the 12 operational screens, touch gestures, Quick Control Center, and zoom controls.
 * **[Virtual Pet (DigiCat)](Virtual-Pet-DigiCat)** – Comprehensive guide to DigiCat v3.0.0, Aero-Cat co-pilot mode, IMU attitude telemetry, animations, weather reactivity, and Gemini AI.
 * **[Disaster Warning System](Disaster-Warning-System)** – Real-time USGS earthquake feeds, hardware seismometer, geofenced range perimeters, and emergency HUD.
 * **[Aircraft Radar (ADS-B)](Aircraft-Radar-\(ADS-B\))** – In-depth explanation of ADS-B data parsing, capacity management, proximity retention, glass cockpit styling, and altitude scales.

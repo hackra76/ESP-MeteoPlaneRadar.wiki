@@ -1,5 +1,5 @@
 ### [ESP-MeteoPlaneRadar](Home)
-**v3.2.1** | ESP32-S3 Touch Radar
+**v3.3.0** | ESP32-S3 Touch Radar
 
 ---
 * **[Home](Home)**
