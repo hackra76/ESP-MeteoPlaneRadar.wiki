@@ -1,6 +1,13 @@
 # Web Interface & Settings
 
-**ESP-MeteoPlaneRadar** embeds a responsive web server accessible from any smartphone, tablet, or PC on your local network.
+**ESP-MeteoPlaneRadar** embeds a high-craft **Tactile Field Instrument** web management portal accessible from any smartphone, tablet, or PC on your local network.
+
+In **v3.4.0**, the web interface was completely redesigned according to the aesthetic principles of **Braun, Teenage Engineering, and Swiss Architectural Grids**:
+- **Matte Industrial Palette**: Grounded in deep matte carbon (`#121211`), milled chassis plate (`#171716`), structural hairlines (`#2A2A28`), and off-white primary ink (`#F4F3EF`), with strictly rationed functional accents: International Signal Orange (`#FF4F00`) and Phosphor Green (`#00D062`).
+- **Exposed Swiss Grid**: `1px solid` visible dividing hairlines with `gap: 0` and corner crosshairs (`+`) at junctions.
+- **Strict Tabular Monospace Readouts**: Tabular typography (`JetBrains Mono`, `tabular-nums`) with extreme scale contrast (`10px` uppercase tracked labels vs raw `42px` hero numbers).
+- **Tactile Laboratory Controls**: Segmented mechanical rocker switches, rotary SVG arc gauges with calibrated tick marks, and phosphor LED matrix status diodes.
+- **Standalone Instrument Simulator (`portal.html`)**: Interactive real-time 480×480 CRT radar scope with sweeping beam, phosphor decay, and aircraft telemetry blips.
 
 ---
 
