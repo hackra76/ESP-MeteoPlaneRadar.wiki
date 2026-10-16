@@ -47,7 +47,13 @@ http://meteoplaneradar.local
 - **Radar Animation Speed**: Set frame loop delay (100 ms to 1000 ms).
 - **RainViewer Layer Type**: Choose between Radar precipitation or Infrared Satellite cloud imagery.
 
-### 4. 🖥️ Screen Manager & Display
+### 4. 🖥️ Screen Manager & Sequence Order
+- **Custom Screen Sequence & Rotation Order Manager (v3.5.0)**:
+  - Full drag-and-drop & mechanical `▲`/`▼` step button reordering matrix (`#scrOrderList`) located in Common Settings (`tCommon`).
+  - Seamless desktop drag-and-drop with real-time drop guides paired with single-tap precision mechanical step buttons for mobile/tablet browsers.
+  - Custom sequence `s_scrOrder[SCREEN_N]` persisted in ESP32 non-volatile storage (NVS key `scrOrd`).
+  - Controls physical touchscreen swipe sequence (`UI_SwitchScreenStep`), auto-rotation cycle order (`UI_AutoRotate_Tick`), and web quick control buttons (`#scrBtns`).
+  - Instant debounced auto-save via `POST /api/config` and one-click factory sequence reset button.
 - **Enabled Screen Toggles**: You can enable or disable any of the 12 main screens in the rotation sequence:
   - `0`: Clock & Astro (Luxury Astronomical Chronograph)
   - `1`: Planes Radar (Glass Cockpit ADS-B)

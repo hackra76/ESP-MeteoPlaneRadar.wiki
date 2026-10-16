@@ -126,10 +126,28 @@ Live, circular 3D printer telemetry HUD querying the Moonraker REST API over loc
 - **Intelligent Macro Lifecycle Gating**: Binds transient status messages (like leveling or bed mesh) to Moonraker's `idle_timeout` and active motion velocity, preventing HUD from getting stuck when Klipper macros leave residual LCD status messages.
 - **Glassmorphism Thermal Cards**: Side-by-side cards for Extruder Nozzle and Heated Bed with real-time temperature, target pills (`OFF` / `TGT XX°C`), and heating/cooling state styling.
 - **Toolhead & Motion Telemetry**:
-  - Axis homing status chips (X / Y / Z) highlighted when axes are homed.
+  - Axis homing status chips (X / Y / Z) highlighted when axes are homed with enlarged, high-contrast coordinate readouts.
+  - Live Current Layer / Total Layers indicator (`L X/Y`, e.g. `L 142/350`) showing real-time slicer progress.
+  - Accurate print ETA countdown computed from active print duration, total job duration, and layer progress fallbacks.
   - Real-time Z-axis elevation display with mm precision.
   - Volumetric extrusion flow rate ($mm^3/s$) or cumulative filament consumption.
 - **Interactive Refresh**: Tap anywhere on the screen to trigger an immediate live status fetch.
+
+---
+
+## 📐 Custom Screen Ordering & Rotation Sequence Manager
+
+In **v3.5.0**, the order in which screens cycle and respond to gestures is completely user-configurable:
+- **Web Order Matrix**: Under Common Settings (`tCommon`) in the web interface, the **Screen Sequence & Rotation Order** matrix allows full rearrangement of all 12 operational screens.
+- **Dual Reordering Modes**:
+  - **Drag & Drop**: Effortlessly drag items on desktop browsers with real-time orange drop insertion guides.
+  - **Tactile Step Buttons (`▲`/`▼`)**: Single-tap precision step buttons optimized for mobile and tablet touchscreens.
+- **Non-Volatile Storage (NVS)**: Custom sequence is stored in ESP32 flash memory (`"scrOrd"` key) and persists across reboots.
+- **Unified Navigation**:
+  - **Touch Swiping (`UI_SwitchScreenStep`)**: Swiping left or right traverses the exact user-defined sequence.
+  - **Auto-Rotation (`UI_AutoRotate_Tick`)**: Automatic cycling advances through enabled screens in the user's custom sequence, skipping disabled screens and the on-device Settings screen.
+  - **Quick Screen Buttons (`#scrBtns`)**: The web portal's remote control buttons immediately mirror the custom sequence in real time.
+- **One-Click Factory Reset**: A dedicated reset button restores the default chronological sequence instantly.
 
 ### 10. ℹ️ Daily Flight Statistics & Device Diagnostics Screen (`SCREEN_INFO_I`)
 Airspace telemetry and daily traffic statistics recorded in high-speed PSRAM across **6 independent zoom scopes** (ALL, $\le 10\text{ km}$, $\le 25\text{ km}$, $\le 50\text{ km}$, $\le 100\text{ km}$, $\le 200\text{ km}$):
