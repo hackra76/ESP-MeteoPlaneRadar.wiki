@@ -74,6 +74,19 @@ http://meteoplaneradar.local
   - **Ultra Night Mode**: Deep-red sleep monochrome rendering at minimum brightness (2%) with temporary 15-second wake on screen touch or IMU double-tap.
   - **Night Clock Only**: When enabled, the display remains exclusively locked to the Clock face during nighttime hours.
 
+### 4b. ⏱️ Clock & Dial Complications Configuration (v3.6.0)
+- **Upper Complication (Top Sub-Dial Aperture, $r=48$, $y=96$)**: Choose from 7 modular complication engines:
+  - `0`: 🌕 **3D Photorealistic Moon Phase**
+  - `1`: 📈 **Temperature Trend (24h Sparkline)**
+  - `2`: ⛅ **Current Weather & Condition Icon**
+  - `3`: ✈️ **Aircraft Count within 10 km**
+  - `4`: ▶️ **YouTube Subscribers Count**
+  - `5`: 📊 **Primary Market Ticker**
+  - `6`: 🖨️ **Klipper 3D Printer Progress**
+- **Lower Complication (Bottom Sub-Dial Aperture, $r=56$, $y=356$)**: Independently configurable across all 7 complication engines.
+- **Interactive Touch Routing**: Tapping any complication on the physical screen instantly jumps directly to its corresponding full screen.
+- **Show Date Toggle**: Enable or disable the date text banner between the top subdial and central time digits.
+
 ### 5. 📈 Markets & Crypto Configuration
 - **Up to 8 Custom Asset Slots**: Define up to 8 custom tickers with real-time price parsing from Yahoo Finance v8.
 - **Preset Buttons**: Quick 1-click presets for European ETFs (Amundi MSCI World `CW8.PA`, Stoxx Europe 600 `EXSA.DE`), Global indices (`^GSPC`, `^IXIC`), Commodities (Gold `GC=F`, Crude Oil `CL=F`), Cryptocurrencies (`BTC-USD`, `ETH-USD`), and Tech Equities.

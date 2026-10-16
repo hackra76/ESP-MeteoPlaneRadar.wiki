@@ -15,7 +15,7 @@
 | **Tap Right Flank Zone (Radars)** | Reveal floating translucent `+` / `-` zoom buttons (auto-hide after 3.5s). |
 | **Tap `+` / `-` Zoom Buttons** | Zoom in / zoom out radar range (14 km → 25 km → 50 km → 100 km → 200 km). |
 | **Tap Radar Provider Badge (Weather)** | Directly cycle between active weather radar providers (**SHMÚ** ↔ **RainViewer** ↔ **ČHMÚ**). |
-| **Tap Bottom Subdial (Clock)** | Jump directly to the Weather Forecast screen. |
+| **Tap Complication Subdials (Clock)** | Jump directly to corresponding screen: Moon/Weather/Sparkline → Forecast; Aircraft → Planes; YouTube → YouTube; Market → Markets; Klipper → 3D Printer. |
 | **Tap Alert Banner (Clock)** | Jump directly to Planes (overhead flight alert) or Weather Radar (approaching storm alert). |
 | **Tap Aircraft Target** | Open the interactive **Aircraft Detail & Planespotting Photo card**. |
 | **Tap Aircraft Photo** | Expand to full-screen **Aero Glass Flight Deck HUD** (aspect-fit, zero truncation, live avionics telemetry overlay). |
@@ -31,8 +31,15 @@
 ### 0. 🕒 Luxury Astronomical Chronograph (`SCREEN_CLOCK_I`)
 Handcrafted Swiss luxury watchface designed for bedside or ambient desktop display:
 - **24-Hour Solar Twilight Perimeter Arc**: Outer ring displaying real-time solar progression (Noon at 12 o'clock, Midnight at 6 o'clock), astronomical sunrise and sunset markers, 24K gold morning/evening golden hour bands, and a dynamic Sun glyph orbiting in real-time according to local solar time.
-- **Photorealistic 3D Moon Phase Complication**: Top aperture featuring an embedded 92×92 photographic NASA LROC lunar albedo texture rendered with analytical 3D Lambertian diffuse lighting, limb darkening, smooth phase terminator shadow, and real-time illumination percentage.
-- **Outdoor Temperature Trend Subdial**: Bottom complication with 12 rose-gold radial hour ticks, outdoor temperature, and an electric-blue area sparkline trend curve with glowing end bead. Tapping this subdial jumps directly to the 3-day Weather Forecast.
+- **Configurable Dual Circular Complication Apertures**: Both Top ($r=48$, $y=96$) and Bottom ($r=56$, $y=356$) subdial apertures are fully configurable independently across 7 complication modules:
+  - `0: Moon Phase`: Photorealistic 3D raymarched lunar sphere with embedded NASA LROC albedo texture, analytical Lambertian lighting, limb darkening, and real-time illumination percentage. Corrected physical lighting normal casts waxing illumination on the right hemisphere.
+  - `1: Sparkline`: 24-hour outdoor temperature trend curve with illuminated endpoint and min/max markers.
+  - `2: Weather`: Real-time outdoor temperature (°C), condition icon, and wind speed (km/h).
+  - `3: Aircraft`: Live count of aircraft detected within a 10 km radius with aviation jet icon.
+  - `4: YouTube`: Real-time YouTube subscriber counter with branded badge.
+  - `5: Markets`: Primary financial market symbol ticker, price, and daily % change.
+  - `6: Klipper`: 3D printer print progress (%), extruder/bed temperatures, and layer count.
+- **Interactive Complication Touch Navigation**: Tapping either subdial aperture immediately navigates directly to its full telemetry screen (Forecast, Planes, YouTube, Finance, or Klipper).
 - **Dynamic Seconds Orbit & Bloom**: Concentric electric-blue ring with smooth orbiting luminous seconds bead (~30 FPS) leaving an active Gaussian bloom arc trailing from 12 o'clock to the current second.
 - **Approaching Precipitation Widget**: When precipitation moves towards your location, displays a warning badge with precipitation type (Rain, Sleet, Snow, Hail), distance, bearing, and live ETA countdown in minutes. Tapping navigates directly to Weather Radar.
 - **Overhead Aircraft Widget**: Displays callsign, altitude, and distance badge when an aircraft enters the configurable overhead cylinder (1–50 km). Tapping navigates directly to Planes radar.
