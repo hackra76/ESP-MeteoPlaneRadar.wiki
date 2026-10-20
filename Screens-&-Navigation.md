@@ -39,6 +39,8 @@ Handcrafted Swiss luxury watchface designed for bedside or ambient desktop displ
   - `4: YouTube`: Real-time YouTube subscriber counter with branded badge.
   - `5: Markets`: Primary financial market symbol ticker, price, and daily % change.
   - `6: Klipper`: 3D printer print progress (%), extruder/bed temperatures, and layer count.
+- **Continuous Live Complication Refresh (v3.8.0)**: All active complication modules (Klipper, YouTube, Markets, Aircraft, Weather) automatically fetch and update live telemetry in the background on Core 0 while remaining on the Clock screen—no screen cycling needed.
+- **DigiCat Ambient Cameo**: When virtual pet companion is enabled, DigiCat softly peeks in and rests on the bottom bezel with gentle breathing and responsive eye tracking.
 - **Interactive Complication Touch Navigation**: Tapping either subdial aperture immediately navigates directly to its full telemetry screen (Forecast, Planes, YouTube, Finance, or Klipper).
 - **Dynamic Seconds Orbit & Bloom**: Concentric electric-blue ring with smooth orbiting luminous seconds bead (~30 FPS) leaving an active Gaussian bloom arc trailing from 12 o'clock to the current second.
 - **Approaching Precipitation Widget**: When precipitation moves towards your location, displays a warning badge with precipitation type (Rain, Sleet, Snow, Hail), distance, bearing, and live ETA countdown in minutes. Tapping navigates directly to Weather Radar.

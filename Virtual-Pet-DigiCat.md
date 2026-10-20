@@ -80,21 +80,32 @@ Unlike static digital pets, DigiCat has autonomous decision-making:
 * **Airfield Excursions:** DigiCat can decide to leave the screen to explore the airfield hangar or chase dragonflies outside. He leaves behind an animated radar pulse and a humorous status note in his speech bubble.
 * **Return When Called:** Tapping anywhere on the screen, clicking Feed/Pet, or tapping the chassis immediately summons DigiCat back! He rushes in at high speed, chirps happily (`BEEP_PET_CHIRP`), and greets you.
 
-### 8. Virtual Pet Mechanics & Aviation XP
+### 8. Interactive Mini-Games & Multi-Zone Petting (v3.8.0)
+* **🔴 Laser Pointer Chase Mode**: Tap the laser tool or drag your finger across the display to beam an active laser pointer dot. DigiCat stalks the dot with inverse kinematics, crouches, and pounces when in range!
+* **🐟 Fish Treat Toss Mini-Game**: Toss crunchy fish treats across the runway. The treats follow realistic parabolic ballistic trajectories, bounce against the floor deck, and trigger delightful munching sequences.
+* **🐾 Multi-Zone Tactile Petting**: Context-sensitive touch zones across DigiCat's body:
+  - **Chin Scratching**: Triggers blissful closed-eye purring and chirps.
+  - **Ear Rubs**: Prompts ear wiggles and affectionate body leans.
+  - **Belly Tickling**: Playful kicks or rolling paws.
+  - **Tail Swish**: Dynamic swishing and playful reactions.
+* **🍃 Living Ambient Ecosystem**: Dynamic procedural environment populated by meandering butterflies, fluttering birds across the horizon, falling autumn leaves, and floating atmospheric dust motes.
+* **📜 Typewriter Dialogue Engine**: Retro word-wrapped dialogue bubble engine rendering AI thoughts and banter character-by-character with typewriter sound ticks.
+* **🕒 Clock Screen Peek Cameo**: An ambient DigiCat cameo resting softly on the lower bezel of the Astronomical Clock dial, complete with rhythmic breathing and responsive eye-tracking.
+
+### 9. Virtual Pet Mechanics & Aviation XP
 * **Live HUD Status:** Displays real-time **Happiness (0–100%)**, **Hunger (0–100%)**, and **XP** (flights tracked).
-* **Interactive Petting:** Continuous touch / drag petting creates a springy physical lean towards your finger with floating hearts and gentle purring vibration pulses.
 * **Treat Feeding:** Double-tap or tap the `[ 🍖 FEED TREAT ]` button to feed a crispy fish cracker snack, restoring hunger and happiness.
 * **Aviation Rank Progression:** Tracking overhead aircraft awards XP, promoting DigiCat through ranks:
   * **Kitten Cadet** (*Mačací kadet / Kočičí kadet*)
   * **Radar Navigator** (*Radarový navigátor*)
   * **Airspace Ace** (*Letecké eso*)
 
-### 9. Google Gemini Live AI & Offline Fallback
+### 10. Google Gemini Live AI & Offline Fallback
 * **Google Gemini AI Integration:** Connect an optional free Google Gemini Flash API key to generate witty, live contextual remarks in Slovak, Czech, or English tailored to current overhead flights, weather conditions, and hunger levels.
 * **Dynamic Model Discovery:** Automatically handles fallback across Google Gemini Flash API endpoints (`gemini-2.5-flash`, `gemini-3-flash-preview`).
 * **100% Offline Intelligence:** Operates fully without internet using a rich built-in library of localized multilingual dialogues.
 
-### 10. Web Dashboard Remote Control
+### 11. Web Dashboard Remote Control
 * Toggle button in the Remote Control card on the web dashboard (`POST /api/pet/toggle`) to show or hide the DigiCat companion drawer directly from any web browser over Wi-Fi.
 
 ---
@@ -104,10 +115,11 @@ Unlike static digital pets, DigiCat has autonomous decision-making:
 | Action | Result |
 | :--- | :--- |
 | **Swipe Up from Bottom Edge** | Opens the full-screen DigiCat Pet Companion Drawer. |
+| **Drag Finger across Floor** | Activates red Laser Pointer; DigiCat stalks and pounces! |
+| **Tap Fish Bowl / Treat Button** | Flings a ballistic fish treat with bounce physics! |
+| **Touch Specific Body Parts** | Pets chin, ears, belly, or tail with custom animations. |
 | **Tap on Overhead Aircraft** | Triggers evasive jet dash & cat jump/swat reaction! |
 | **Tap anywhere on screen (when away)** | Calls DigiCat back from his airfield excursion! |
-| **Tap on DigiCat / [👋 PET / TALK]** | Pets DigiCat (triggers happy jump, blush, hearts, purring chirp). |
-| **Tap on [🍖 FEED TREAT]** | Drops a golden fish cracker for DigiCat to eat. |
 | **Swipe Down from Top Rim** | Closes the Pet Drawer. |
 
 ---
