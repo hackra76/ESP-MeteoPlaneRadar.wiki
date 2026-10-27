@@ -1,5 +1,5 @@
 ### [ESP-MeteoPlaneRadar](Home)
-**v3.8.1** | ESP32-S3 Touch Radar
+**v3.3.0** | ESP32-S3 Touch Radar
 
 ---
 * **[Home](Home)**
@@ -16,10 +16,6 @@
 * **[Aircraft Radar (ADS-B)](Aircraft-Radar-\(ADS-B\))**
 * **[Weather Radar Providers](Weather-Radar-Providers)**
 * **[Web Interface & Settings](Web-Interface-&-Settings)**
-
-#### Ecosystem & Apps
-* **[Android Companion App](Android-Companion-App)**
-* **[Ulanzi TC001 Companion Repo](https://github.com/hackra76/Ulanzi-TC001-Companion)**
 
 #### Support & Development
 * **[Troubleshooting & FAQ](Troubleshooting-&-FAQ)**
