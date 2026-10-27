@@ -61,6 +61,9 @@ Use the sidebar navigation or explore the following sections:
 * **[Weather Radar Providers](Weather-Radar-Providers)** – Technical details on SHMÚ, RainViewer, and ČHMÚ radar layers, color dBZ scales, TREC nowcasting, and automatic fallback.
 * **[Web Interface & Settings](Web-Interface-&-Settings)** – Complete guide to the integrated Web GUI, parameters, and REST API endpoints.
 
+### 📱 Ecosystem & Companion Apps
+* **[Android Companion App (Ulanzi TC001 Companion)](Android-Companion-App)** – Modern Android application (Jetpack Compose, Material 3) providing a live 32×8 LED matrix mirror, interactive Pixel Canvas drawing studio, Spotify broadcaster, notification relay, and complete remote management for companion desktop setups.
+
 ### ❓ Troubleshooting & Reference
 * **[Troubleshooting & FAQ](Troubleshooting-&-FAQ)** – Common pitfalls, Wi-Fi reconnection, display issues, serial log analysis, and frequently asked questions.
 
