@@ -120,6 +120,7 @@ Live social media metrics and channel performance powered by YouTube Data API v3
 - **Hero Subscriber Counter**: Large, bold typography rendered using custom 32 px vector font (`FONT_HERO`) showing the exact current subscriber count.
 - **Total Views & Video Count**: Cumulative channel view count in cyan with total uploaded video count badge.
 - **Latest Upload Telemetry**: Latest published video statistics in gold, featuring a `NEW` badge, view count, and word-wrapped video title.
+- **30-Minute Polling Cadence (v3.8.1)**: Throttled to a 30-minute query cycle across active view, Clock screen complications, and background carousel to protect daily Google YouTube Data API v3 quotas (10,000 units/day) with smart error backoff.
 - **On-Demand Refresh**: Tap anywhere on screen to trigger an immediate live API update accompanied by an acoustic feedback tone.
 
 ### 9. 🖨️ Klipper & Moonraker 3D Printer Telemetry Screen (`SCREEN_KLIPPER_I`)
