@@ -153,7 +153,7 @@ Returns real-time operational diagnostics, radar state, and nowcasting telemetry
 **Sample Response**:
 ```json
 {
-  "version": "3.0.0",
+  "version": "3.9.0",
   "ip": "192.168.1.145",
   "ssid": "MyHomeNetwork",
   "rssi": -58,

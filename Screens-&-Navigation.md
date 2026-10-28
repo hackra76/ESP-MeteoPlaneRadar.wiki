@@ -174,7 +174,7 @@ Comprehensive on-device settings and telemetry hub:
 - **Map Provider Selection**: Switch between Vector European borders (`EuBorder`), Esri World Dark Gray Canvas, and OpenStreetMap Standard.
 - **Target Style Selector**: Toggle between Glass Cockpit vector chevrons and aircraft silhouettes.
 - **System Action Buttons**: Metric/Imperial units toggle, radar bilinear smoothing toggle, Language selector (EN / SK / CZ), and Wi-Fi network reset.
-- **Firmware & OTA Status**: Displays current version (`v3.3.0`), check for updates button, and device uptime.
+- **Firmware & OTA Status**: Displays current version (`v3.9.0`), check for updates button, and device uptime.
 
 ---
 
