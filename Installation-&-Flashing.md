@@ -26,7 +26,7 @@ If you have Python and `esptool` installed:
 
 ```bash
 # Factory flash (cleans flash and writes full image at 0x0)
-esptool.py --chip esp32s3 -p COMx -b 921600 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_size 16MB 0x0 MeteoPlaneRadar-v3.9.0-factory.bin
+esptool.py --chip esp32s3 -p COMx -b 921600 --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_size 16MB 0x0 MeteoPlaneRadar-v3.9.1-factory.bin
 ```
 *(Replace `COMx` with your actual serial port, e.g. `COM9` on Windows or `/dev/ttyACM0` on Linux/macOS).*
 

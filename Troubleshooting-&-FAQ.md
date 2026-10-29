@@ -57,7 +57,7 @@ This document addresses common questions, troubleshooting steps, and diagnostic 
 ### 6. Physical Screen Shift / Image Offset
 * **Cause**: Desynchronization between ST7701 internal raster timings and ESP32-S3 RGB DMA clock.
 * **Solution**:
-  - In **v3.0.0**, the double-buffered LVGL 9 rendering pipeline completely eliminates NVS flash writes during screen cycling, and factory timing porches (`VBP 8`, `HBP 10`, `HFP 50`) are calibrated for zero drift.
+  - In **v3.9.1**, an IRAM-safe VSYNC phase & parity guard (`lcd_on_vsync()`) checks `bounce_pos_px` and `bb_eof_count` on every VSYNC edge and automatically self-heals any bounce-buffer shift on the very next frame (`dmar` counter in `[HB]` serial log), paired with 20-line SRAM bounce buffers (`1.37 ms` deadline), elimination of 15-minute `FlightStats` NVS blob thrashing, and zero NVS writes on screen swipes.
   - If a transient shift ever occurs, the driver automatically resynchronizes on the next VSYNC, or you can invoke `POST /api/display/resync` from the web portal to instantly restore perfect pixel alignment without a reboot.
 
 ### 7. SSL / HTTPS Connection Errors (`(-32512) Memory allocation failed`)
